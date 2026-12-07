@@ -22,7 +22,7 @@ Programmatic pages (one template per intent, a real answer from DST data on each
 | URL pattern | Intent | Primary query | Title |
 |---|---|---|---|
 | `/restlevetid` | Years left by age and sex | restlevetid; forventet restlevetid tabel | static, in `routes.meta.js` |
-| `/restlevetid/<alder>-aarig-<mand\|kvinde>` (ages 20-90) | Years left for one age and sex | restlevetid 70 årig mand; restlevetid mænd | "Restlevetid for en 45-årig mand: 36,4 år (DST 2025)" |
+| `/restlevetid/<alder>-aarig-<mand\|kvinde>` (ages 20-90) | Years left for one age and sex | restlevetid 70 årig mand; restlevetid mænd | "Restlevetid for en 45-årig mand: 36,4 år" |
 | `/forventet-levealder` | Life expectancy by municipality | forventet levealder kommune | static, in `routes.meta.js` |
 | `/forventet-levealder/<kommune>` | Life expectancy in one municipality | forventet levealder `<kommune>` | "Forventet levealder i København: 80,9 år (DST 2021-25)" |
 

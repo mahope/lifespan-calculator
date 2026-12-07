@@ -27,7 +27,6 @@ export const SEXES = {
 export const fmtYears = (n) => n.toFixed(1).replace('.', ',')
 export const fmtPct = (p) => `${(p * 100).toFixed(p < 0.1 || p > 0.9 ? 1 : 0).replace('.', ',')} %`
 
-const periodEnd = (period) => period.split('-')[1]
 // "2021-2025" -> "2021-25"
 const shortPeriod = (period) => {
   const [a, b] = period.split('-')
@@ -72,10 +71,9 @@ export function restlevetidFacts(age, sex) {
 export function restlevetidMeta(age, sex) {
   const f = restlevetidFacts(age, sex)
   const { noun, plural } = SEXES[sex]
-  const year = periodEnd(f.period)
   const route = restlevetidRoute(age, sex)
   return {
-    title: `Restlevetid for en ${age}-årig ${noun}: ${fmtYears(f.e)} år (DST ${year})`,
+    title: `Restlevetid for en ${age}-årig ${noun}: ${fmtYears(f.e)} år`,
     description:
       `En ${age}-årig ${noun} har statistisk ${fmtYears(f.e)} år tilbage og bliver i gennemsnit ${fmtYears(f.expectedAge)} år. ` +
       `${SEXES[sex].other === 'mand' ? 'Mænd' : 'Kvinder'} på ${age}: ${fmtYears(f.eOther)} år. Danmarks Statistik (HISB8, ${f.period}).`,

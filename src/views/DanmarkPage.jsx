@@ -4,7 +4,7 @@ import SectionHeader from '../components/SectionHeader';
 import AnswerFirst from '../components/AnswerFirst';
 import { answerFirst } from '../utils/answerFirst';
 import { LIFE_TABLE_META } from '../utils/lifeTableDK';
-import { restlevetidRoute } from '../lib/restlevetidSlug.js';
+import { REVIEWED_RESTLEVETID_PAGES } from '../lib/pseo.js';
 
 const DanmarkPage = () => (
   <PageShell
@@ -41,13 +41,11 @@ const DanmarkPage = () => (
           ved fødslen, som også omfatter dødsfald før din alder.
         </p>
         <ul className="list-disc space-y-2 pl-5">
-          {[29, 30].flatMap((age) =>
-            ['mand', 'kvinde'].map((sex) => (
-              <li key={restlevetidRoute(age, sex)}>
-                <a href={restlevetidRoute(age, sex)} className="link">Restlevetid for en {age}-årig {sex}</a>
-              </li>
-            )),
-          )}
+          {REVIEWED_RESTLEVETID_PAGES.map(({ age, sex, route }) => (
+            <li key={route}>
+              <a href={route} className="link">Restlevetid for en {age}-årig {sex}</a>
+            </li>
+          ))}
         </ul>
         <p>
           Find andre aldre i <a href="/restlevetid" className="link">tabellen over restlevetid efter alder og køn</a>,

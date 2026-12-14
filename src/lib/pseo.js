@@ -16,12 +16,12 @@ import {
 
 export { MIN_AGE, MAX_AGE, RESTLEVETID_HUB }
 export const LEVEALDER_HUB = '/forventet-levealder'
-export const REVIEWED_RESTLEVETID_ROUTES = new Set([
-  restlevetidRoute(29, 'mand'),
-  restlevetidRoute(29, 'kvinde'),
-  restlevetidRoute(30, 'mand'),
-  restlevetidRoute(30, 'kvinde'),
-])
+export const REVIEWED_RESTLEVETID_PAGES = [29, 30].flatMap((age) =>
+  ['mand', 'kvinde'].map((sex) => ({ age, sex, route: restlevetidRoute(age, sex) })),
+)
+export const REVIEWED_RESTLEVETID_ROUTES = new Set(
+  REVIEWED_RESTLEVETID_PAGES.map(({ route }) => route),
+)
 export const SURVIVAL_AGES = [60, 65, 70, 75, 80, 85, 90, 95]
 
 // slug word -> table key and wording

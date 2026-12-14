@@ -21,8 +21,7 @@ const Footer = () => {
             <h3 className="fig text-lg text-foreground">Om Levetidsberegneren</h3>
             <p>
               Levetidsberegneren giver et statistisk indblik i din forventede resterende levetid. Den bruger Danmarks
-              Statistiks dødelighedstavler og dit køn og din alder. Sammenligningen med andre lande bruger tal fra
-              Eurostat og Verdensbanken.
+              Statistiks dødelighedstavler og dit køn og din alder.
             </p>
           </div>
 
@@ -47,10 +46,10 @@ const Footer = () => {
           </div>
 
           <div className="space-y-3">
-            <h3 className="fig text-lg text-foreground">Sammenligning med andre lande</h3>
+            <h3 className="fig text-lg text-foreground">Sammenligning i beregneren</h3>
             <p>
-              Dit estimat bygger kun på danske dødelighedstavler. Til sammenligning viser siden tal for Sverige, Norge og
-              Finland (Eurostat) samt Japan og verden (Verdensbanken). Der slås ikke noget land eller nogen placering op.
+              Når du har beregnet din levetid, viser beregneren også middellevetiden ved
+              fødslen i Japan og verden ifølge Verdensbanken.
             </p>
           </div>
 

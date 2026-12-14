@@ -23,7 +23,7 @@ const OmTallene = ({ className = '' }) => (
     </p>
     <p>
       <strong className="text-foreground">Kilder:</strong> Danmarks Statistik ({dataSource.table}, opdateret{' '}
-      {dataSource.updated}), Eurostat og Verdensbanken (landesammenligning), Moore m.fl. 2012 (PLoS Medicine), Fadnes
+      {dataSource.updated}), Verdensbanken (middellevetid i Japan og verden), Moore m.fl. 2012 (PLoS Medicine), Fadnes
       m.fl. 2022 (PLoS Medicine), Li m.fl. 2018 (Circulation), Jha m.fl. 2013 (NEJM), Doll m.fl. 2004 (BMJ), Pirie m.fl.
       2013 (Lancet), Wood m.fl. 2018 (Lancet), Prospective Studies Collaboration 2009 (Lancet), Holt-Lunstad m.fl. 2010
       (PLoS Medicine), Kivimäki m.fl. 2012 (Lancet), Cappuccio m.fl. 2010 (Sleep) og Yin m.fl. 2017 (JAHA).

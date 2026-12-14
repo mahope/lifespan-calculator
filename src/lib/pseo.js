@@ -20,6 +20,7 @@ export const REVIEWED_RESTLEVETID_ROUTES = new Set([
   restlevetidRoute(29, 'mand'),
   restlevetidRoute(29, 'kvinde'),
   restlevetidRoute(30, 'mand'),
+  restlevetidRoute(30, 'kvinde'),
 ])
 export const SURVIVAL_AGES = [60, 65, 70, 75, 80, 85, 90, 95]
 

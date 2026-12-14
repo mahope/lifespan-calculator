@@ -94,6 +94,7 @@ describe('restlevetid titles', () => {
     [26, 'mand', '54,8'],
     [26, 'kvinde', '58,5'],
     [27, 'mand', '53,9'],
+    [27, 'kvinde', '57,5'],
   ])('uses the figure without a year for age %i (%s)', (age, sex, years) => {
     const meta = restlevetidMeta(age, sex)
     const query = `Restlevetid for en ${age}-årig ${sex}`

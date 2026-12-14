@@ -75,6 +75,7 @@ const YEARLESS_RESTLEVETID_SLUGS = new Set([
   '26-aarig-mand',
   '26-aarig-kvinde',
   '27-aarig-mand',
+  '27-aarig-kvinde',
 ])
 
 export function restlevetidMeta(age, sex) {

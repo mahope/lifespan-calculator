@@ -3,6 +3,7 @@ import PageShell from '../components/PageShell';
 import SectionHeader from '../components/SectionHeader';
 import AnswerFirst from '../components/AnswerFirst';
 import DataTable, { Cell } from '../components/DataTable';
+import { LIFE_TABLE_META } from '../data/lifeTableDK.generated.js';
 import {
   MIN_AGE,
   MAX_AGE,
@@ -132,7 +133,8 @@ const RestlevetidPage = ({ age, sex }) => {
             gennemsnit ofte med at leve lidt længere, end tallet viser.
           </p>
           <p>
-            Kilde: Danmarks Statistik, tabel HISB8 (dødelighedstavle for 2-års perioden {f.period}), opdateret {f.tableUpdated} og hentet {f.retrieved}.
+            Kilde: <a href={LIFE_TABLE_META.sourceUrl} className="link">Danmarks Statistik, tabel HISB8</a>{' '}
+            (dødelighedstavlen for {f.period}), opdateret {f.tableUpdated} og hentet {f.retrieved}.
             Forventet alder er alder plus restlevetid.
           </p>
           <p>

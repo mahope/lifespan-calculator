@@ -88,6 +88,17 @@ describe('restlevetid slugs and routes', () => {
 })
 
 describe('restlevetid titles', () => {
+  it.each([
+    [25, 'mand', '55,8'],
+  ])('uses the figure without a year for age %i (%s)', (age, sex, years) => {
+    const meta = restlevetidMeta(age, sex)
+    const query = `Restlevetid for en ${age}-årig ${sex}`
+    expect(meta.title).toBe(`${query}: ${years} år`)
+    expect(meta.title.length).toBeLessThanOrEqual(60)
+    expect(meta.description.startsWith(query)).toBe(true)
+    expect(meta.description.length).toBeLessThanOrEqual(155)
+  })
+
   it('puts the figure and the DST year in the title', () => {
     expect(restlevetidMeta(45, 'mand').title).toBe('Restlevetid for en 45-årig mand: 36,4 år (DST 2025)')
     expect(restlevetidMeta(70, 'kvinde').title).toBe('Restlevetid for en 70-årig kvinde: 17,3 år (DST 2025)')

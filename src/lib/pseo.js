@@ -18,6 +18,7 @@ export { MIN_AGE, MAX_AGE, RESTLEVETID_HUB }
 export const LEVEALDER_HUB = '/forventet-levealder'
 export const REVIEWED_RESTLEVETID_ROUTES = new Set([
   restlevetidRoute(29, 'mand'),
+  restlevetidRoute(29, 'kvinde'),
 ])
 export const SURVIVAL_AGES = [60, 65, 70, 75, 80, 85, 90, 95]
 

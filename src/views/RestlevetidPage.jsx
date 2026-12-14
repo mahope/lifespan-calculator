@@ -3,10 +3,12 @@ import PageShell from '../components/PageShell';
 import SectionHeader from '../components/SectionHeader';
 import AnswerFirst from '../components/AnswerFirst';
 import DataTable, { Cell } from '../components/DataTable';
+import { LIFE_TABLE_META } from '../data/lifeTableDK.generated.js';
 import {
   MIN_AGE,
   MAX_AGE,
   RESTLEVETID_HUB,
+  REVIEWED_RESTLEVETID_ROUTES,
   SEXES,
   restlevetidFacts,
   restlevetidRoute,
@@ -19,6 +21,7 @@ const cap = (s) => s.charAt(0).toUpperCase() + s.slice(1);
 // One page per age (20-90) and sex: the answer first, then the same age for the other sex, the odds of
 // reaching later ages (from l_x) and the neighbouring ages. Every number is read from the DST dataset.
 const RestlevetidPage = ({ age, sex }) => {
+  const route = restlevetidRoute(age, sex);
   const f = restlevetidFacts(age, sex);
   const { noun, plural, other } = SEXES[sex];
   const male = restlevetidFacts(age, 'mand');
@@ -30,7 +33,7 @@ const RestlevetidPage = ({ age, sex }) => {
 
   return (
     <PageShell
-      route={restlevetidRoute(age, sex)}
+      route={route}
       title={`Restlevetid for en ${age}-årig ${noun}`}
       subtitle={`Hvor mange år en ${age}-årig ${noun} statistisk har tilbage, og hvor gammel vedkommende bliver, ifølge Danmarks Statistik`}
     >
@@ -135,6 +138,12 @@ const RestlevetidPage = ({ age, sex }) => {
             Kilde: Danmarks Statistik, tabel HISB8 (dødelighedstavle for 2-års perioden {f.period}), opdateret {f.tableUpdated} og hentet {f.retrieved}.
             Forventet alder er alder plus restlevetid.
           </p>
+          {REVIEWED_RESTLEVETID_ROUTES.has(route) && (
+            <p>
+              Se <a href={LIFE_TABLE_META.sourceUrl} className="link">dødelighedstavlen i Statistikbanken</a>{' '}
+              eller læs om <a href="/levetid-beregner-danmark" className="link">middellevetid ved fødslen i Danmark</a>.
+            </p>
+          )}
           <p>
             <a href="/" className="btn btn-primary">Beregn din egen restlevetid ud fra alder, køn og livsstil</a>
           </p>

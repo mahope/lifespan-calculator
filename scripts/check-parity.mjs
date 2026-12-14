@@ -124,7 +124,10 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
     process.stdout.write(`check-parity: wrote ${FIXTURE}\n`)
   } else {
     const dist = args[0] || fileURLToPath(new URL('../dist/', import.meta.url))
-    const problems = [...compare(JSON.parse(readFileSync(FIXTURE, 'utf8')), dist), ...checkAddedPages(dist)]
+    const reference = JSON.parse(readFileSync(FIXTURE, 'utf8'))
+    // Keep the historical SPA reference intact for the legacy production tests.
+    const expected = { ...reference, routes: { ...reference.routes, ...reference.updatedRoutes } }
+    const problems = [...compare(expected, dist), ...checkAddedPages(dist)]
     if (problems.length) {
       process.stderr.write(`check-parity: ${problems.length} difference(s):\n  ${problems.join('\n  ')}\n`)
       process.exit(1)

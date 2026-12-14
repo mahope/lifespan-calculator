@@ -90,6 +90,7 @@ describe('restlevetid slugs and routes', () => {
 describe('restlevetid titles', () => {
   it.each([
     [25, 'mand', '55,8'],
+    [25, 'kvinde', '59,4'],
   ])('uses the figure without a year for age %i (%s)', (age, sex, years) => {
     const meta = restlevetidMeta(age, sex)
     const query = `Restlevetid for en ${age}-årig ${sex}`

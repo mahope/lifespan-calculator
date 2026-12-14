@@ -69,7 +69,7 @@ export function restlevetidFacts(age, sex) {
   }
 }
 
-const YEARLESS_RESTLEVETID_SLUGS = new Set([
+const RESTLEVETID_CLEANUP_SLUGS = new Set([
   '25-aarig-mand',
   '25-aarig-kvinde',
   '26-aarig-mand',
@@ -80,13 +80,17 @@ const YEARLESS_RESTLEVETID_SLUGS = new Set([
   '28-aarig-kvinde',
 ])
 
+export function isRestlevetidCleanupPage(age, sex) {
+  return RESTLEVETID_CLEANUP_SLUGS.has(restlevetidSlug(age, sex))
+}
+
 export function restlevetidMeta(age, sex) {
   const f = restlevetidFacts(age, sex)
   const { noun, plural } = SEXES[sex]
   const year = periodEnd(f.period)
   const route = restlevetidRoute(age, sex)
   const title = `Restlevetid for en ${age}-årig ${noun}: ${fmtYears(f.e)} år`
-  const yearless = YEARLESS_RESTLEVETID_SLUGS.has(restlevetidSlug(age, sex))
+  const yearless = isRestlevetidCleanupPage(age, sex)
   return {
     title: yearless ? title : `${title} (DST ${year})`,
     description: yearless

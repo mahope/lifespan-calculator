@@ -19,6 +19,7 @@ import {
   rankLabel,
 } from './pseo.js'
 import { MAX_TITLE, MAX_DESCRIPTION, validateMeta } from './head.js'
+import { LIFE_TABLE_DK } from '../data/lifeTableDK.generated.js'
 import { ROUTE_META, SITE_URL } from '../routes.meta.js'
 import { SITEMAP_ROUTES, buildSitemap } from '../../scripts/gen-sitemap.mjs'
 import { readFileSync } from 'node:fs'
@@ -89,17 +90,18 @@ describe('restlevetid slugs and routes', () => {
 
 describe('restlevetid titles', () => {
   it.each([
-    [25, 'mand', '55,8'],
-    [25, 'kvinde', '59,4'],
-    [26, 'mand', '54,8'],
-    [26, 'kvinde', '58,5'],
-    [27, 'mand', '53,9'],
-    [27, 'kvinde', '57,5'],
-    [28, 'mand', '52,9'],
-    [28, 'kvinde', '56,5'],
-  ])('uses the figure without a year for age %i (%s)', (age, sex, years) => {
+    [25, 'mand', 'male'],
+    [25, 'kvinde', 'female'],
+    [26, 'mand', 'male'],
+    [26, 'kvinde', 'female'],
+    [27, 'mand', 'male'],
+    [27, 'kvinde', 'female'],
+    [28, 'mand', 'male'],
+    [28, 'kvinde', 'female'],
+  ])('uses the figure without a year for age %i (%s)', (age, sex, tableKey) => {
     const meta = restlevetidMeta(age, sex)
     const query = `Restlevetid for en ${age}-årig ${sex}`
+    const years = LIFE_TABLE_DK.remaining[tableKey][age].toFixed(1).replace('.', ',')
     expect(meta.title).toBe(`${query}: ${years} år`)
     expect(meta.title.length).toBeLessThanOrEqual(60)
     expect(meta.description.startsWith(query)).toBe(true)

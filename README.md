@@ -44,8 +44,9 @@ håndskrevne tal.
 
 Titlen indeholder tallet, fx "Restlevetid for en 45-årig mand: 36,4 år (DST 2025)". Logikken ligger i
 `src/lib/pseo.js` (slugs, data, titler, rutelisten `PSEO_ROUTES`); `src/lib/restlevetidSlug.js` er den datafri del, som
-beregneren bruger til at linke fra et resultat til den matchende side. Restlevetidssiderne linker til HISB8 og viser
-tavlens periode, opdateringsdato og hentedato. Siderne er `src/pages/restlevetid/[slug].astro` og
+beregneren bruger til at linke fra et resultat til den matchende side. De otte restlevetidssider for 25-28-årige
+har titler uden årstal og linker til HISB8 ved tavlens periode, opdateringsdato og hentedato.
+Siderne er `src/pages/restlevetid/[slug].astro` og
 `src/pages/forventet-levealder/[kommune].astro`. De kommer i sitemap'et via `scripts/gen-sitemap.mjs`, og fodlinjen på
 alle sider linker til de to hubs. Opdateres dataene med `node scripts/refresh-data.mjs dst`, følger siderne med.
 

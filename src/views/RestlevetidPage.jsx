@@ -11,6 +11,7 @@ import {
   SEXES,
   restlevetidFacts,
   restlevetidRoute,
+  isRestlevetidCleanupPage,
   fmtYears,
   fmtPct,
 } from '../lib/pseo.js';
@@ -133,8 +134,14 @@ const RestlevetidPage = ({ age, sex }) => {
             gennemsnit ofte med at leve lidt længere, end tallet viser.
           </p>
           <p>
-            Kilde: <a href={LIFE_TABLE_META.sourceUrl} className="link">Danmarks Statistik, tabel HISB8</a>{' '}
-            (dødelighedstavlen for {f.period}), opdateret {f.tableUpdated} og hentet {f.retrieved}.
+            Kilde: {isRestlevetidCleanupPage(age, sex) ? (
+              <>
+                <a href={LIFE_TABLE_META.sourceUrl} className="link">Danmarks Statistik, tabel HISB8</a>{' '}
+                (dødelighedstavlen for {f.period})
+              </>
+            ) : (
+              <>Danmarks Statistik, tabel HISB8 (dødelighedstavle for 2-års perioden {f.period})</>
+            )}, opdateret {f.tableUpdated} og hentet {f.retrieved}.
             Forventet alder er alder plus restlevetid.
           </p>
           <p>

@@ -19,6 +19,7 @@ import {
   rankLabel,
 } from './pseo.js'
 import { MAX_TITLE, MAX_DESCRIPTION, validateMeta } from './head.js'
+import { LIFE_TABLE_META } from '../data/lifeTableDK.generated.js'
 import { ROUTE_META, SITE_URL } from '../routes.meta.js'
 import { SITEMAP_ROUTES, buildSitemap } from '../../scripts/gen-sitemap.mjs'
 import { readFileSync } from 'node:fs'
@@ -96,7 +97,7 @@ describe('restlevetid titles', () => {
   it('answers the query in the description with both sexes', () => {
     const d = restlevetidMeta(45, 'mand').description
     expect(d).toContain('Restlevetid for en 45-årig mand')
-    expect(d).toContain(restlevetidFacts(45, 'mand').period)
+    expect(d).toContain(LIFE_TABLE_META.period)
     expect(d).toContain('36,4')
     expect(d).toContain('39,8')
     expect(d).toContain('81,4')

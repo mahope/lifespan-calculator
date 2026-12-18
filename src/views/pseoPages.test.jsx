@@ -21,6 +21,7 @@ describe('/restlevetid/<alder>-aarig-<køn>', () => {
   it('shows the other sex and cites the source', () => {
     expect(text(html)).toContain('39,8 år')
     expect(text(html)).toContain('Danmarks Statistik, tabel HISB8')
+    expect(hrefs(html)).toContain('https://www.statbank.dk/HISB8')
   })
 
   it('links the neighbouring ages and the hub, and only to pages that exist', () => {

@@ -132,7 +132,7 @@ const RestlevetidPage = ({ age, sex }) => {
             gennemsnit ofte med at leve lidt længere, end tallet viser.
           </p>
           <p>
-            Kilde: Danmarks Statistik, tabel HISB8 (dødelighedstavle for 2-års perioden {f.period}), opdateret {f.tableUpdated} og hentet {f.retrieved}.
+            Kilde: <a className="link" href={f.sourceUrl}>Danmarks Statistik, tabel HISB8</a> (dødelighedstavle for {f.period}), opdateret {f.tableUpdated} og hentet {f.retrieved}.
             Forventet alder er alder plus restlevetid.
           </p>
           <p>

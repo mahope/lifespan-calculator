@@ -47,7 +47,7 @@ const ShareModal = ({ isOpen, onClose, resultData, lifestyleFactors, isAdvanced 
       await navigator.clipboard.writeText(shareUrl);
       setCopySuccess('link');
 
-      // Track with Plausible
+      // Track the share (src/utils/analytics.js)
       track('Share', { method: 'clipboard-link' });
 
       setTimeout(() => setCopySuccess(''), 2000);

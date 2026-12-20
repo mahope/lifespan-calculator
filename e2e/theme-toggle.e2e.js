@@ -25,7 +25,7 @@ test('the theme switch works on a page without an island, is remembered and appl
 
 test('the system dark preference is used when nothing is saved', async ({ browser }) => {
   const context = await browser.newContext({ colorScheme: 'dark', serviceWorkers: 'block' });
-  await context.route(/^https?:\/\/(?!levetid\.test)/, (route) => route.abort());
+  await context.route(/^https?:\/\/(?!levetidsberegner\.dk)/, (route) => route.abort());
   const page = await context.newPage();
   await page.goto('/hvor-lang-tid-har-jeg-tilbage');
   await expect(page.locator('html')).toHaveClass(/dark/);

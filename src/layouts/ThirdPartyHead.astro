@@ -6,9 +6,11 @@ interface Props {
 
 const { ads = true, analytics = false } = Astro.props
 const adsSrc = 'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1902871361369866'
-const analyticsSrc = 'https://analytics.holstjensen.eu/js/script.file-downloads.outbound-links.pageview-props.tagged-events.js'
+// Self-hosted Umami (stats.mahoje.dk). The website id is public.
+const analyticsSrc = 'https://stats.mahoje.dk/s.js'
+const analyticsId = 'c76aaeb9-95ce-4470-bd54-aa284789069c'
 ---
-<script is:inline data-share-scrubber data-adsense={ads ? adsSrc : undefined} data-analytics={analytics ? analyticsSrc : undefined}>
+<script is:inline data-share-scrubber data-adsense={ads ? adsSrc : undefined} data-analytics={analytics ? analyticsSrc : undefined} data-analytics-id={analytics ? analyticsId : undefined}>
   (function () {
     var keys = { g: 1, a: 1, b: 1, m: 1, lf: 1 };
     var own = [];
@@ -38,15 +40,59 @@ const analyticsSrc = 'https://analytics.holstjensen.eu/js/script.file-downloads.
       document.head.appendChild(ads);
     }
     if (sources.analytics) {
-      window.plausible = window.plausible || function () {
-        (window.plausible.q = window.plausible.q || []).push(arguments);
-      };
+      // Umami's before-send hook, defined before the tracker runs. The tracker reports the full page URL and
+      // Umami stores the query string, so only the path and the campaign tags (utm_*, ref) go out. A same-site
+      // referrer arrives as a relative path. Umami also fires on replaceState, so an unchanged URL is dropped.
+      (function () {
+        var last = null;
+        window.umamiBeforeSend = function (type, payload) {
+          try {
+            var u = new URL(payload.url, location.origin), keep = new URLSearchParams();
+            u.searchParams.forEach(function (v, k) { if (/^utm_/i.test(k) || k.toLowerCase() === 'ref') keep.set(k, v); });
+            var q = keep.toString();
+            payload.url = u.pathname + (q ? '?' + q : '');
+          } catch (e) { return false; }
+          if (payload.referrer) {
+            try {
+              var r = new URL(payload.referrer, location.origin);
+              payload.referrer = r.origin === location.origin ? r.pathname : r.origin + r.pathname;
+            } catch (e) { delete payload.referrer; }
+          }
+          if (!payload.name) { if (payload.url === last) return false; last = payload.url; }
+          return payload;
+        };
+      })();
+      // Tells src/utils/analytics.js that the tracker is on its way, so an early event waits for it.
+      window.__umamiExpected = true;
       document.addEventListener('DOMContentLoaded', function () {
         var analytics = document.createElement('script');
-        analytics.dataset.domain = 'levetidsberegner.dk';
+        analytics.defer = true;
+        analytics.dataset.websiteId = sources.analyticsId;
+        analytics.dataset.domains = 'levetidsberegner.dk';
+        analytics.dataset.beforeSend = 'umamiBeforeSend';
         analytics.src = sources.analytics;
         document.head.appendChild(analytics);
       });
+      // Outbound links and file downloads, in a capture-phase listener on every page (the old tracker did the
+      // same). Umami has no queue before its script loads, so a click waits up to 15 s for it and never throws.
+      var DOWNLOAD = /\.(pdf|xlsx?|docx?|txt|rtf|csv|exe|key|pps|ppt|pptx|7z|pkg|rar|gz|zip|avi|mov|mp4|mpeg|wmv|midi|mp3|wav|wma|dmg)$/i;
+      var report = function (name, url, tries) {
+        try {
+          if (window.umami && typeof window.umami.track === 'function') { window.umami.track(name, { url: url }); return; }
+          if ((tries || 0) < 30) setTimeout(function () { report(name, url, (tries || 0) + 1); }, 500);
+        } catch (e) {}
+      };
+      var onLink = function (e) {
+        try {
+          var a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+          if (!a || !/^https?:$/.test(a.protocol)) return;
+          if (e.type === 'auxclick' && e.button !== 1) return;
+          if (DOWNLOAD.test(a.pathname)) report('File Download', a.href);
+          else if (a.hostname !== location.hostname) report('Outbound Link: Click', a.href);
+        } catch (err) {}
+      };
+      document.addEventListener('click', onLink, true);
+      document.addEventListener('auxclick', onLink, true);
     }
   })();
 </script>

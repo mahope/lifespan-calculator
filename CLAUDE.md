@@ -43,7 +43,7 @@ The e2e suite and the budget run the Caddy image with `dist/` mounted, so they n
   theme before first paint, theme switch, service worker registration and the manifest.
   Props: `route`, `notFound`, `embed`, `extraJsonLd`.
 - **`layouts/ThirdPartyHead.astro`**: shared by Base and the policy pages. It scrubs share links and skips
-  external scripts for those documents. Ordinary visits load AdSense except on `/embed`, and Plausible
+  external scripts for those documents. Ordinary visits load AdSense except on `/embed`, and Umami
   except on the policy pages and 404.
 - **`views/`**: Page content as React components (HomePage, HvorLangTidPage, DodsalderPage, LivsstilPage,
   DanmarkPage, PensionsalderPage, EmbedInfoPage, EmbedPage, NotFoundPage). Rendered to HTML at build time;

@@ -12,7 +12,7 @@ import { startSwitchServer } from './support/switch-server.mjs';
 const LEGACY = fileURLToPath(new URL('./fixtures/legacy-prod/', import.meta.url));
 const DIST = fileURLToPath(new URL('../dist/', import.meta.url));
 
-// Service workers need a secure context; localhost is one, the levetid.test alias is not.
+// Service workers need a secure context; localhost is one, the levetidsberegner.dk alias is not.
 test.use({ serviceWorkers: 'allow', baseURL: undefined });
 test.describe.configure({ mode: 'serial' });
 

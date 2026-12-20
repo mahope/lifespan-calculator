@@ -79,7 +79,7 @@ medical advice), so the neutral category is used.
 
 `src/copyGuard.test.js` fails if `WHO`, "geografisk(e) placering", "livsstil
 udgør op til 60" or "Max 7 genstande" / "Max 14 genstande" appear in `src/`
-(including the `.astro` pages and layout) or `public/*.html`, or if a `track(` / `plausible(` call carries a
+(including the `.astro` pages and layout) or `public/*.html`, or if a `track(` / `umami.track(` call carries a
 prop that names user input. The analytics check matches parentheses, so nested
 calls and ternaries are covered. Each pattern is checked against a sample string,
 and the file scanner is run on a temp tree that holds every forbidden string in

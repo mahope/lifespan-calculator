@@ -40,11 +40,11 @@ function forbiddenHits(files, re) {
   return files.filter((f) => re.test(readFileSync(f, 'utf8')));
 }
 
-// Text of every `track(...)` / `plausible(...)` argument list, found by matching
+// Text of every `track(...)` / `umami.track(...)` argument list, found by matching
 // parentheses so nested calls and ternaries do not cut the argument short.
 function analyticsArgs(text) {
   const out = [];
-  const start = /\b(?:track|plausible)\(/g;
+  const start = /\btrack\(/g;
   while (start.exec(text)) {
     let depth = 1;
     let i = start.lastIndex;
@@ -106,10 +106,10 @@ describe('copy guard', () => {
     expect(hits).toEqual([]);
   });
 
-  it('the analytics guard catches track() and plausible(), also with nested calls', () => {
+  it('the analytics guard catches track() and umami.track(), also with nested calls', () => {
     const bad = [
       "track('Calc', { age: 40 })",
-      "plausible('Calc', { props: { gender: 'male' } })",
+      "umami.track('Calc', { gender: 'male' })",
       "track(fn(a), { age })",
       "track('Calc', cond(x) ? { age } : {})",
       "track('Calc', { mode: pick(x), birthdate })",

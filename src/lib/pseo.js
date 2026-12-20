@@ -63,6 +63,7 @@ export function restlevetidFacts(age, sex) {
       probability: survivors[toAge] / survivors[age],
     })),
     period: LIFE_TABLE_META.period,
+    sourceUrl: LIFE_TABLE_META.sourceUrl,
     tableUpdated: LIFE_TABLE_META.tableUpdated.slice(0, 10),
     retrieved: LIFE_TABLE_META.retrieved,
   }

@@ -1,4 +1,5 @@
 import { describe, it, expect } from 'vitest'
+import { LIFE_TABLE_META } from '../data/lifeTableDK.generated.js'
 import {
   MIN_AGE,
   MAX_AGE,
@@ -89,7 +90,7 @@ describe('restlevetid slugs and routes', () => {
 
 describe('restlevetid titles', () => {
   it('puts the figure in the title and keeps the period in the description', () => {
-    expect(restlevetidMeta(45, 'mand').description).toContain(restlevetidFacts(45, 'mand').period)
+    expect(restlevetidMeta(45, 'mand').description).toContain(LIFE_TABLE_META.period)
     expect(restlevetidMeta(45, 'mand').title).toBe('Restlevetid for en 45-årig mand: 36,4 år')
     expect(restlevetidMeta(70, 'kvinde').title).toBe('Restlevetid for en 70-årig kvinde: 17,3 år')
   })

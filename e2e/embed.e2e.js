@@ -25,11 +25,11 @@ test.describe('embed widget', () => {
   });
 
   test('/embed renders when framed from another origin; / does not', async ({ session }) => {
-    const { page } = session;
+    const { page, siteHost } = session;
     await page.route(`${FRAMER}/**`, (route) => {
       const u = new URL(route.request().url());
       const src = u.searchParams.get('src');
-      return route.fulfill({ contentType: 'text/html', body: page_html(`http://levetid.test:${PORT}${src}`, 'f') });
+      return route.fulfill({ contentType: 'text/html', body: page_html(`http://${siteHost}:${PORT}${src}`, 'f') });
     });
     await page.goto(`${FRAMER}/?src=/embed`);
     await expect(page.frameLocator('#f').getByLabel('Alder')).toBeVisible();
@@ -43,9 +43,9 @@ test.describe('embed widget', () => {
   });
 
   test('posts only {type, height} to the parent and tracks no props', async ({ session }) => {
-    const { page, rec } = session;
+    const { page, rec, siteHost } = session;
     await page.route(`${FRAMER}/**`, (route) =>
-      route.fulfill({ contentType: 'text/html', body: page_html(`http://levetid.test:${PORT}/embed`, 'f') }),
+      route.fulfill({ contentType: 'text/html', body: page_html(`http://${siteHost}:${PORT}/embed`, 'f') }),
     );
     await page.goto(`${FRAMER}/`);
     const frame = page.frameLocator('#f');

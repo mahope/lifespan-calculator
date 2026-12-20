@@ -1,5 +1,5 @@
 // Share documents must stay free of third-party scripts (issue #139).
-import { test, expect, ANALYTICS_HOST, ADSENSE_HOST, ADSENSE_SRC } from './fixtures.js';
+import { test, expect, ANALYTICS_HOST, ADSENSE_HOST, ADSENSE_SRC, UMAMI_WEBSITE_ID } from './fixtures.js';
 
 const LINKS = [
   { id: 'new', path: '/?g=male&a=40' },
@@ -40,15 +40,33 @@ test('a bad link degrades to the empty form and is also stripped', async ({ sess
   expect([...rec.hosts]).toEqual([siteHost]);
 });
 
-test('ordinary visits still load AdSense and attribute unrelated parameters', async ({ session }) => {
+test('a token in the query never reaches analytics, but the campaign tags do', async ({ session }) => {
   const { page, rec } = session;
+  await page.goto('/pensionsalder?token=SECRET123&utm_campaign=jul&code=abc', { waitUntil: 'networkidle' });
+  expect(rec.events.find((e) => e.n === 'pageview')?.u).toBe('/pensionsalder?utm_campaign=jul');
+  expect(rec.eventBodies.length).toBeGreaterThan(0);
+  for (const body of rec.eventBodies) {
+    expect(body).not.toContain('SECRET123');
+    expect(body).not.toContain('code=abc');
+  }
+});
+
+test('ordinary visits still load AdSense and attribute unrelated parameters', async ({ session }) => {
+  const { page, rec, siteHost } = session;
   const [adRequest] = await Promise.all([
     page.waitForRequest(ADSENSE_SRC),
     page.goto('/?utm_source=test', { waitUntil: 'networkidle' }),
   ]);
   expect(rec.hosts.has(ANALYTICS_HOST)).toBe(true);
   expect(rec.hosts.has(ADSENSE_HOST)).toBe(true);
-  expect(rec.events.find((e) => e.n === 'pageview')?.u).toBe(page.url());
+  // The page view carries the path and the campaign tag, for this site's Umami website.
+  const here = new URL(page.url());
+  expect(rec.events.find((e) => e.n === 'pageview')).toMatchObject({
+    u: here.pathname + here.search,
+    d: siteHost,
+    w: UMAMI_WEBSITE_ID,
+  });
+  expect(here.search).toBe('?utm_source=test');
   expect(await page.evaluate(() => window.__adsensePageUrl)).toBe(page.url());
   const loader = page.locator(`head script[src="${ADSENSE_SRC}"]`);
   await expect(loader).toHaveJSProperty('async', true);

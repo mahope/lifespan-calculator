@@ -1,8 +1,8 @@
 // Shared fixture: a page with a frozen clock and a strict network policy.
 //
 // - Same-origin requests pass through to the preview server.
-// - The analytics host is fulfilled locally: the Plausible script is replayed from a pinned
-//   copy and POST /api/event is recorded and answered 202, never forwarded.
+// - The analytics host is fulfilled locally: the Umami tracker (s.js) is replayed from a pinned
+//   copy and POST /api/c is recorded and answered 200, never forwarded.
 // - The AdSense loader is replaced with a probe that records the address it sees when executed.
 // - Every other host (partner ads, fonts, geocoding, ...) is aborted and its hostname recorded.
 // Nothing in this suite ever reaches the internet.
@@ -10,10 +10,11 @@ import { readFileSync } from 'node:fs';
 import { test as base, expect } from '@playwright/test';
 
 export const FROZEN_ISO = '2026-11-05T12:34:56Z'; // off a minute boundary: the countdown shows '--' for units equal to 0
-export const ANALYTICS_HOST = 'analytics.holstjensen.eu';
+export const ANALYTICS_HOST = 'stats.mahoje.dk';
+export const UMAMI_WEBSITE_ID = 'c76aaeb9-95ce-4470-bd54-aa284789069c';
 export const ADSENSE_SRC = 'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1902871361369866';
 export const ADSENSE_HOST = new URL(ADSENSE_SRC).hostname;
-const PLAUSIBLE_SRC = readFileSync(new URL('./fixtures/plausible-script.pinned.js', import.meta.url), 'utf8');
+const UMAMI_SRC = readFileSync(new URL('./fixtures/umami-script.pinned.js', import.meta.url), 'utf8');
 
 export const test = base.extend({
   session: async ({ page, baseURL }, provide) => {
@@ -31,19 +32,22 @@ export const test = base.extend({
         });
       }
       if (u.hostname === ANALYTICS_HOST) {
-        if (req.method() === 'POST' && u.pathname === '/api/event') {
+        if (req.method() === 'POST' && u.pathname === '/api/c') {
           const raw = req.postData() || '';
           rec.eventBodies.push(raw);
           try {
-            const body = JSON.parse(raw);
-            if (body.n !== 'engagement') rec.events.push({ n: body.n, u: body.u, d: body.d, p: body.p ?? null });
+            // A page view is an event without a name. n/u/d/w/p: name, url, hostname, website id, props.
+            const { type, payload } = JSON.parse(raw);
+            if (type === 'event') {
+              rec.events.push({ n: payload.name ?? 'pageview', u: payload.url, d: payload.hostname, w: payload.website, p: payload.data ?? null });
+            }
           } catch {
             rec.events.push({ unparsable: true });
           }
-          return route.fulfill({ status: 202, contentType: 'text/plain', body: 'ok' });
+          return route.fulfill({ status: 200, contentType: 'application/json', body: '{"cache":"e2e"}' });
         }
-        if (req.method() === 'GET' && u.pathname.startsWith('/js/')) {
-          return route.fulfill({ status: 200, contentType: 'application/javascript', body: PLAUSIBLE_SRC });
+        if (req.method() === 'GET' && u.pathname === '/s.js') {
+          return route.fulfill({ status: 200, contentType: 'application/javascript', body: UMAMI_SRC });
         }
         return route.abort();
       }
@@ -51,10 +55,6 @@ export const test = base.extend({
       return route.continue();
     });
 
-    // The Plausible script ignores automated browsers unless window.__plausible is set; its traffic is intercepted above.
-    await page.addInitScript(() => {
-      window.__plausible = true;
-    });
     await page.clock.install({ time: new Date(FROZEN_ISO) });
     await page.clock.setFixedTime(new Date(FROZEN_ISO));
 

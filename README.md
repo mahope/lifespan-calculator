@@ -150,8 +150,8 @@ levetidsberegner.dk. Kildeperioden hentes fra `LIFE_TABLE_META.period`.
 
 ## 🔒 Privatlivspolitik
 
-- Beregningen og historikken ligger lokalt i browseren. Plausible tæller besøg uden cookies.
-- Det fælles Astro-head indlæser AdSense på alle sider, inklusive politiksiderne, med undtagelse af widgetten (`/embed`). Ved åbning af et delingslink fjerner siden beregnerens parametre fra adressen og springer både AdSense og Plausible over på den sidevisning. Browserens Navigation Timing API kan stadig vise den oprindelige adresse.
+- Beregningen og historikken ligger lokalt i browseren. Umami tæller besøg uden cookies.
+- Det fælles Astro-head indlæser AdSense på alle sider, inklusive politiksiderne, med undtagelse af widgetten (`/embed`). Ved åbning af et delingslink fjerner siden beregnerens parametre fra adressen og springer både AdSense og Umami over på den sidevisning. Browserens Navigation Timing API kan stadig vise den oprindelige adresse.
 - `public/ads.txt` autoriserer udgiverkontoen og serveres af Caddy på `/ads.txt`.
 - Publicér den danske samtykkedialog for EØS, Storbritannien og Schweiz under **Privatliv og meddelelser** i AdSense før deploy. Vælg **Afslå** som synlig mulighed, og angiv `https://levetidsberegner.dk/privatlivspolitik` som link til privatlivspolitikken. Hold automatiske annoncer slået fra, indtil annonceplaceringer er besluttet.
 - Se [privatlivspolitikken](src/pages/privatlivspolitik.astro) og [cookiepolitikken](src/pages/cookiepolitik.astro) for Googles behandling af oplysninger og brug af cookies.

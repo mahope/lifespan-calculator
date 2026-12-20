@@ -39,7 +39,7 @@ codes, redirects and headers are exactly production's. This needs Docker. The po
   counts as mid-year) and a small JSON snapshot in `e2e/__snapshots__/<case>.json` holds numbers only (years, the
   countdown values, the affiliate link rel/target, no banner IDs), never page copy. The same file checks that only the site and the
   analytics host are contacted, that every analytics event is whitelisted in `EVENTS` (`src/utils/analytics.js`:
-  the event name is a key, every prop key is listed for that event, Plausible's own `pageview` carries no props),
+  the event name is a key, every prop key is listed for that event, a page view (an event without a name) carries no props),
   that no prop value and no request body contains a typed input value (age, birthdate, gender), that nothing is
   logged with `console.error`, and that a crafted share link (`?g=constructor&a=99999999`) leaves the page responsive.
 - `projection.e2e.js`: the projected-figure toggle (#92): period stays the default headline, keyboard operation (Space/Enter),
@@ -68,7 +68,7 @@ codes, redirects and headers are exactly production's. This needs Docker. The po
   `{type, height}`, and that the `Embed Calculate` event carries no props and no input.
 
 The baseline cases come from the 2026-11-05 audit harness (branch `docs/audit-2026-11-05`, `audit/measure2/baseline`).
-The pinned Plausible script in `e2e/fixtures/` is a copy from there.
+The pinned Umami tracker (`e2e/fixtures/umami-script.pinned.js`) is a copy of `https://stats.mahoje.dk/s.js`.
 
 ### Updating the golden values and snapshots
 
@@ -89,15 +89,15 @@ commit it. Every changed number must be explained by your change. Also update th
 ### Network is always intercepted
 
 The fixture in `e2e/fixtures.js` routes every request. Same-origin requests go to the local server. The analytics
-host is answered locally (the Plausible script is replayed from the pinned copy, events are recorded and
-acknowledged with 202, never forwarded). Every other host, including partner ads, fonts and geocoding, is aborted
+host is answered locally (the Umami tracker is replayed from the pinned copy, events are recorded and
+acknowledged with 200, never forwarded). Every other host, including partner ads, fonts and geocoding, is aborted
 and recorded, and the test fails if one was contacted. Affiliate links are only inspected, never clicked. The suite
 therefore never sends anything to analytics or to partners. The tests themselves need no internet once `npm ci` has
 run and the browser is installed (`npx playwright install` downloads Chromium, which does use the network).
 The Caddy container listens on 127.0.0.1 only.
 
-The site is opened as `http://levetid.test:<port>`, which Chrome maps to 127.0.0.1, because the Plausible script
-ignores localhost and 127.x and the privacy check needs it to run.
+The site is opened as `http://levetidsberegner.dk:<port>`, which Chrome maps to 127.0.0.1, because the Umami tracker
+(`data-domains`) only runs on the production hostname and the privacy check needs it to run.
 
 ## Service worker
 
@@ -114,7 +114,7 @@ new site from then on. `public/registerSW.js` stays at its old address for HTML 
 on), runs Lighthouse (`npx lighthouse@13.5.0`, mobile preset, `--throttling-method=devtools`) and fails when the
 median of three runs on `/` has an LCP above 1.5 s or a CLS above 0.1, or when a content page loads any script
 file from the site (the `/embed` preview iframe on `/embed-levetidsberegner` is a separate document and is not
-counted). Plausible and AdSense requests are blocked. It prints the runs and medians as JSON (`BUDGET_OUT` writes them to a
+counted). Umami and AdSense requests are blocked. It prints the runs and medians as JSON (`BUDGET_OUT` writes them to a
 file; CI uploads it as the `lighthouse-budget` artifact).
 
 DevTools throttling applies the slow 4G and 4x CPU profile to the real page load. The default simulated

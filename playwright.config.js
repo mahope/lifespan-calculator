@@ -3,8 +3,8 @@ import { defineConfig } from '@playwright/test';
 // A free-ish port per run unless E2E_PORT is set; set on process.env so the test workers see the same value.
 process.env.E2E_PORT ||= String(20000 + Math.floor(Math.random() * 20000));
 const PORT = Number(process.env.E2E_PORT);
-// The Plausible script ignores localhost and 127.x, so the site is opened under a made-up host that Chrome maps to 127.0.0.1.
-const SITE_HOST = 'levetid.test';
+// Umami's data-domains only tracks the production hostname, so the site is opened under that name, which Chrome maps to 127.0.0.1 (nothing leaves the machine).
+const SITE_HOST = 'levetidsberegner.dk';
 // Same image tag as the Dockerfile; src/serveConfig.test.js keeps them in sync.
 const CADDY_IMAGE = 'caddy:2.11.7-alpine';
 

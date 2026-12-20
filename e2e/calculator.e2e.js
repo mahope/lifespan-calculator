@@ -60,7 +60,7 @@ for (const { id, input, years } of CASES) {
       // The analytics script must really have run (a pageview was sent), otherwise the checks below prove nothing.
       expect(rec.events.length).toBeGreaterThan(0);
       // Every event is on the whitelist in src/utils/analytics.js: known name, only whitelisted prop keys.
-      // 'pageview' is the Plausible script's own automatic event; it is allowed no props at all.
+      // 'pageview' is Umami's page view (an event without a name); it is allowed no props at all.
       const allowedProps = { ...EVENTS, pageview: [] };
       const typed = [String(input.age ?? ''), ...typedValues(input)].filter(Boolean);
       for (const e of rec.events) {

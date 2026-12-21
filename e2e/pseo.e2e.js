@@ -10,6 +10,7 @@ const PAGES = [
   ['/forventet-levealder', 'Forventet levealder pr. kommune: alle kommuner (DST)'],
   ['/restlevetid/43-aarig-mand', 'Restlevetid for en 43-årig mand: 38,4 år'],
   ['/restlevetid/43-aarig-kvinde', 'Restlevetid for en 43-årig kvinde: 41,7 år'],
+  ['/restlevetid/44-aarig-mand', 'Restlevetid for en 44-årig mand: 37,4 år'],
   ['/restlevetid/45-aarig-mand', 'Restlevetid for en 45-årig mand: 36,4 år'],
   ['/restlevetid/90-aarig-kvinde', 'Restlevetid for en 90-årig kvinde: 4,6 år'],
   ['/forventet-levealder/koebenhavn', 'Forventet levealder i København: 80,9 år (DST 2021-25)'],

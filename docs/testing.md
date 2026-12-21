@@ -110,6 +110,16 @@ copy); there is no navigation fallback. Browsers look for a new `/sw.js` on a na
 is more than 24 hours old, so a visitor with the SPA's worker sees the old (working) SPA until that check, and the
 new site from then on. `public/registerSW.js` stays at its old address for HTML the old worker may still serve.
 
+## Investigating a search traffic drop
+
+Before merging a change that closes a traffic investigation, record when the decline began and what the
+evidence supports. In Search Console, filter by the exact page URL and compare daily clicks, impressions
+and average position by query and device. Check the dates against actual deployments.
+
+Compare field CLS and INP for mobile and desktop in the Core Web Vitals report before and after the
+suspected change. Note any gaps or grouped URLs. The local Lighthouse run blocks the ad script and
+reports total blocking time, so it cannot establish how ads affected visitors' layout stability or INP.
+
 ## Performance budget
 
 `scripts/lighthouse-budget.mjs` serves `dist/` with the Caddy image and the production `Caddyfile` (compression

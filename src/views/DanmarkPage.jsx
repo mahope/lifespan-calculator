@@ -1,4 +1,5 @@
 import React from 'react';
+import { fmtYears, restlevetidFacts, restlevetidRoute } from '../lib/pseo.js';
 import PageShell from '../components/PageShell';
 import SectionHeader from '../components/SectionHeader';
 import AnswerFirst from '../components/AnswerFirst';
@@ -32,6 +33,10 @@ const Rows = ({ rows }) => (
     ))}
   </dl>
 );
+
+const examples = [
+  [47, 'mand'],
+];
 
 const DanmarkPage = () => (
   <PageShell
@@ -121,6 +126,22 @@ const DanmarkPage = () => (
           <a className="link" href="/hvor-lang-tid-har-jeg-tilbage">Hvor lang tid har jeg tilbage?</a>{' '}
           Se, hvorfor beregningen tager udgangspunkt i den alder, du allerede har nået.
         </p>
+        <p>
+          Her kan du sammenligne restlevetid og forventet alder. Følg linket for at se, hvor stor en
+          andel der når de næste runde fødselsdage ifølge HISB8 ({LIFE_TABLE_META.period}).
+        </p>
+        <ul className="list-disc space-y-2 pl-5">
+          {examples.map(([age, sex]) => {
+            const facts = restlevetidFacts(age, sex);
+            const url = restlevetidRoute(age, sex);
+            return (
+              <li key={url}>
+                <a className="link" href={url}>{age}-årig {sex}</a>: {fmtYears(facts.e)} år tilbage,
+                forventet alder {fmtYears(facts.expectedAge)} år.
+              </li>
+            );
+          })}
+        </ul>
         <p>
           <a href="/" className="btn btn-primary">Beregn din levetid ud fra danske tal</a>
         </p>

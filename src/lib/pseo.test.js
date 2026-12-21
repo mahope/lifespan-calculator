@@ -88,9 +88,9 @@ describe('restlevetid slugs and routes', () => {
 })
 
 describe('restlevetid titles', () => {
-  it('puts the figure and the DST year in the title', () => {
-    expect(restlevetidMeta(45, 'mand').title).toBe('Restlevetid for en 45-årig mand: 36,4 år (DST 2025)')
-    expect(restlevetidMeta(70, 'kvinde').title).toBe('Restlevetid for en 70-årig kvinde: 17,3 år (DST 2025)')
+  it('puts the figure in a year-free title', () => {
+    expect(restlevetidMeta(45, 'mand').title).toBe('Restlevetid for en 45-årig mand: 36,4 år')
+    expect(restlevetidMeta(70, 'kvinde').title).toBe('Restlevetid for en 70-årig kvinde: 17,3 år')
   })
 
   it('answers the query in the description with both sexes', () => {

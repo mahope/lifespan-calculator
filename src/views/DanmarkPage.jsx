@@ -4,9 +4,9 @@ import SectionHeader from '../components/SectionHeader';
 import AnswerFirst from '../components/AnswerFirst';
 import { answerFirst } from '../utils/answerFirst';
 import { LIFE_TABLE_META } from '../utils/lifeTableDK';
-import { lifeExpectancyData as le } from '../utils/lifeExpectancyData';
+import { countryTableRetrieved, lifeExpectancyData as le } from '../utils/lifeExpectancyData';
 
-const fmtLE = (n) => n.toFixed(1);
+const fmtLE = (n) => n.toFixed(1).replace('.', ',');
 
 const CHALLENGES = [
   ['Rygning:', 'Danmark har stadig en højere rygefrekvens end mange andre vestlige lande'],
@@ -20,12 +20,6 @@ const STRENGTHS = [
   ['Forebyggelse:', 'Stærk fokus på forebyggende sundhed'],
   ['Cykelkultur:', 'Høj grad af fysisk aktivitet i hverdagen'],
   ['Arbejds-liv balance:', 'Gode arbejdsvilkår og ferie'],
-];
-
-const REGIONAL = [
-  ['Hovedstadsområdet', 'Højeste levetid i Danmark', '+2-3 år'],
-  ['Uddannelse', 'Længere uddannelse = længere liv', '+7 år'],
-  ['Indkomst', 'Højere indkomst = bedre sundhed', '+5 år'],
 ];
 
 const Rows = ({ rows }) => (
@@ -53,8 +47,9 @@ const DanmarkPage = () => (
         <p className="prose-page">
           Tallene her er den danske middellevetid fra Danmarks Statistiks dødelighedstavler
           (tabel HISB8, {LIFE_TABLE_META.period}). Det er de samme tavler, som levetidsberegneren bruger.
-          Sammenligningen med Sverige, Norge og Finland kommer fra Eurostat, og tallene for Japan og verden
-          kommer fra Verdensbanken.
+          <a className="link" href={LIFE_TABLE_META.sourceUrl}>Hent de danske tal hos Danmarks Statistik</a> (hentet {LIFE_TABLE_META.retrieved}).
+          Tallene for nabolandene er fra{' '}
+          <a className="link" href="https://ec.europa.eu/eurostat/databrowser/view/demo_mlexpec/default/table">Eurostat</a> (hentet {countryTableRetrieved}).
         </p>
         <div className="grid gap-x-12 gap-y-8 md:grid-cols-2">
           <div>
@@ -113,17 +108,9 @@ const DanmarkPage = () => (
       <SectionHeader level={2} title="Regionale forskelle i Danmark" />
       <div className="card-content space-y-6">
         <p className="prose-page">
-          Der er betydelige forskelle på levetiden mellem forskellige regioner og socioøkonomiske grupper i Danmark:
+          <a className="link" href="/forventet-levealder">Sammenlign levealderen i danske kommuner</a>.
+          Tabellen viser middellevetiden ved fødslen for de kommuner, hvor der er tal.
         </p>
-        <dl className="grid gap-x-10 sm:grid-cols-3">
-          {REGIONAL.map(([title, text, value]) => (
-            <div key={title} className="border-t py-4">
-              <dt className="font-semibold">{title}</dt>
-              <dd className="mt-1 text-muted-foreground">{text}</dd>
-              <dd className="fig mt-2 text-3xl font-semibold text-primary">{value}</dd>
-            </div>
-          ))}
-        </dl>
       </div>
     </section>
 
@@ -131,8 +118,8 @@ const DanmarkPage = () => (
       <SectionHeader level={2} title="Fra gennemsnit til dit eget tal" />
       <div className="card-content prose-page">
         <p>
-          Gennemsnittet for alle danskere siger ikke, hvor gammel du selv bliver. Levetidsberegneren
-          bruger de samme danske tavler, men ud fra din egen alder og dit køn.
+          <a className="link" href="/hvor-lang-tid-har-jeg-tilbage">Hvor lang tid har jeg tilbage?</a>{' '}
+          Se, hvorfor beregningen tager udgangspunkt i den alder, du allerede har nået.
         </p>
         <p>
           <a href="/" className="btn btn-primary">Beregn din levetid ud fra danske tal</a>

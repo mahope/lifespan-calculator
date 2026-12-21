@@ -13,6 +13,8 @@ const LEGACY = fileURLToPath(new URL('../e2e/fixtures/legacy-prod/', import.meta
 // The archived build predates the new question in the page and social titles.
 const legacyReference = structuredClone(reference)
 const timePage = legacyReference.routes['/hvor-lang-tid-har-jeg-tilbage']
+timePage.meta.description = 'Hvor mange år har du statistisk tilbage? Se restlevetiden for din alder og dit køn i Danmarks Statistiks tavler.'
+timePage.jsonLd[0].description = timePage.meta.description
 timePage.title = ['Hvor mange år har jeg tilbage? Beregn din restlevetid']
 for (const key of ['og:title', 'og:image:alt', 'twitter:title']) timePage.meta[key] = 'Hvor mange år har jeg tilbage?'
 

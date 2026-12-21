@@ -10,14 +10,20 @@ const reference = JSON.parse(readFileSync(new URL('./fixtures/spa-parity.json', 
 // The production SPA (e2e/fixtures/legacy-prod) is an independent second copy of the old site.
 const LEGACY = fileURLToPath(new URL('../e2e/fixtures/legacy-prod/', import.meta.url))
 
+// The archived build predates the new question in the page and social titles.
+const legacyReference = structuredClone(reference)
+const timePage = legacyReference.routes['/hvor-lang-tid-har-jeg-tilbage']
+timePage.title = ['Hvor mange år har jeg tilbage? Beregn din restlevetid']
+for (const key of ['og:title', 'og:image:alt', 'twitter:title']) timePage.meta[key] = 'Hvor mange år har jeg tilbage?'
+
 describe('the SPA reference', () => {
   it('covers every route and the sitemap', () => {
     expect(Object.keys(reference.routes).sort()).toEqual(ROUTES.filter((r) => !ADDED_ROUTES.includes(r)).sort())
     expect(reference.sitemap).toHaveLength(ROUTES.length - ADDED_ROUTES.length - 1)
   })
-  it('matches what production serves today (e2e/fixtures/legacy-prod)', () => {
+  it('matches the archived production build with its original titles', () => {
     // The SPA had no FAQPage in its HTML, so nothing counts as added here.
-    expect(compare(reference, LEGACY, { added: {}, addedRoutes: [], pseoRoutes: [] })).toEqual([])
+    expect(compare(legacyReference, LEGACY, { added: {}, addedRoutes: [], pseoRoutes: [] })).toEqual([])
   })
 })
 
@@ -39,7 +45,7 @@ describe('compare', () => {
     edit(dir, 'dodsalder-calculator/index.html', 'Forventet dødsalder: beregn', 'Forventet dødsalder - beregn')
     edit(dir, 'pensionsalder/index.html', 'href="https://levetidsberegner.dk/pensionsalder"', 'href="https://levetidsberegner.dk/pensionsalder/"')
     edit(dir, 'livsstil-og-levetid/index.html', '"BreadcrumbList"', '"Breadcrumbs"')
-    const problems = compare(reference, dir, { added: {}, addedRoutes: [], pseoRoutes: [] })
+    const problems = compare(legacyReference, dir, { added: {}, addedRoutes: [], pseoRoutes: [] })
     expect(problems.some((p) => p.startsWith('/dodsalder-calculator: title'))).toBe(true)
     expect(problems.some((p) => p.startsWith('/pensionsalder: canonical'))).toBe(true)
     expect(problems.some((p) => p.startsWith('/livsstil-og-levetid: JSON-LD'))).toBe(true)
@@ -48,7 +54,7 @@ describe('compare', () => {
     const dir = copy()
     edit(dir, 'sitemap.xml', '<loc>https://levetidsberegner.dk/pensionsalder</loc>', '<loc>https://levetidsberegner.dk/pension</loc>')
     cpSync(join(dir, 'index.html'), join(dir, 'embed', 'index.html'))
-    const problems = compare(reference, dir, { added: {}, addedRoutes: [], pseoRoutes: [] })
+    const problems = compare(legacyReference, dir, { added: {}, addedRoutes: [], pseoRoutes: [] })
     expect(problems.some((p) => p.startsWith('sitemap differs'))).toBe(true)
     expect(problems.some((p) => p.startsWith('/embed:'))).toBe(true)
   })

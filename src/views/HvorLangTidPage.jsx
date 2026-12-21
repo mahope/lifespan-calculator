@@ -14,13 +14,13 @@ const REASONS = [
 const HvorLangTidPage = () => (
   <PageShell
     route="/hvor-lang-tid-har-jeg-tilbage"
-    title="Hvor mange år har jeg tilbage?"
+    title="Hvor lang tid har jeg tilbage?"
     subtitle="Få et statistisk estimat af din resterende levetid baseret på videnskabelige data"
   >
     <AnswerFirst text={answerFirst.hvorLangTid()} linkText="Se din egen restlevetid i levetidsberegneren" />
 
     <section className="card">
-      <SectionHeader level={2} title={'Hvad betyder "resterende levetid"?'} />
+      <SectionHeader level={2} title="Hvor mange år har jeg tilbage?" />
       <div className="card-content prose-page">
         <p>
           Din resterende levetid er et statistisk estimat baseret på demografiske data, som viser hvor mange år

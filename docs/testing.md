@@ -17,7 +17,8 @@ Four levels, from fast to slow. All of them run on every pull request.
   The allowed differences are `ADDED_JSON_LD` (the FAQPage block on `/pensionsalder`, which the SPA only
   added at runtime and the HTML now carries) and `ADDED_ROUTES` (the two hubs, `/restlevetid` and `/forventet-levealder`;
   with the programmatic pages they are the sitemap URLs after the SPA's). `checkAddedPages` checks that each hub and
-  every programmatic page is built with its own title, description, `index, follow` and a self-referencing canonical. A unit test also checks the fixture against the copy of production in
+  every programmatic page is built with its own title, description, `index, follow` and a self-referencing canonical. A unit test restores the
+  original page and social titles for `/hvor-lang-tid-har-jeg-tilbage` in a copy of the fixture before comparing it with
   `e2e/fixtures/legacy-prod/`. Changing a title or description on purpose means updating the fixture in the same commit.
 - `scripts/check-js-budget.mjs` fails the build when a content page (`CONTENT_PAGES`) loads a script file from the
   site or has an island, or when `/`, `/pensionsalder` or `/embed` exceed their brotli budget (`ISLAND_BUDGET`).
@@ -51,7 +52,8 @@ codes, redirects and headers are exactly production's. This needs Docker. The po
   `/x/index.html` and `/index.html` still land on the page; hashed files are immutable and a missing one is a
   short uncached 404.
 - `pseo.e2e.js`: the hubs and sample programmatic pages through Caddy (200, own title, canonical, `index, follow`, no
-  script file, 404 for slugs outside the data, listed once in the sitemap) and the calculator's link to the matching page.
+  script file, 404 for slugs outside the data, listed once in the sitemap), the calculator's link to the matching page,
+  and links to the expected age at death from both the result and the remaining life table.
 - `content-parity.e2e.js`: every page shows the same visible text, links and headings as the SPA did
   (`e2e/fixtures/spa-rendered.json`, captured from the SPA build of master `ddb8c1c` in the same browser setup).
 - `sw-migration.e2e.js`: the switch from the SPA's Workbox service worker. `e2e/fixtures/legacy-prod/` is a frozen
@@ -107,6 +109,16 @@ cannot fail; activate deletes every other cache and claims open tabs. Pages are 
 copy); there is no navigation fallback. Browsers look for a new `/sw.js` on a navigation only when the last check
 is more than 24 hours old, so a visitor with the SPA's worker sees the old (working) SPA until that check, and the
 new site from then on. `public/registerSW.js` stays at its old address for HTML the old worker may still serve.
+
+## Investigating a search traffic drop
+
+Before merging a change that closes a traffic investigation, record when the decline began and what the
+evidence supports. In Search Console, filter by the exact page URL and compare daily clicks, impressions
+and average position by query and device. Check the dates against actual deployments.
+
+Compare field CLS and INP for mobile and desktop in the Core Web Vitals report before and after the
+suspected change. Note any gaps or grouped URLs. The local Lighthouse run blocks the ad script and
+reports total blocking time, so it cannot establish how ads affected visitors' layout stability or INP.
 
 ## Performance budget
 

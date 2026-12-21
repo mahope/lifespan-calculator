@@ -61,7 +61,7 @@
     },
     "/hvor-lang-tid-har-jeg-tilbage": {
       "title": [
-        "Hvor mange år har jeg tilbage? Beregn din restlevetid"
+        "Hvor lang tid har jeg tilbage? Beregn din restlevetid"
       ],
       "meta": {
         "author": "Mads Holst Jensen",
@@ -70,19 +70,19 @@
         "language": "Danish",
         "og:description": "Se din statistiske restlevetid ud fra alder og køn, baseret på Danmarks Statistiks dødelighedstavler.",
         "og:image": "https://levetidsberegner.dk/og-image.png",
-        "og:image:alt": "Hvor mange år har jeg tilbage?",
+        "og:image:alt": "Hvor lang tid har jeg tilbage?",
         "og:image:height": "630",
         "og:image:width": "1200",
         "og:locale": "da_DK",
         "og:site_name": "Levetidsberegner",
-        "og:title": "Hvor mange år har jeg tilbage?",
+        "og:title": "Hvor lang tid har jeg tilbage?",
         "og:type": "website",
         "og:url": "https://levetidsberegner.dk/hvor-lang-tid-har-jeg-tilbage",
         "robots": "index, follow",
         "twitter:card": "summary_large_image",
         "twitter:description": "Se din statistiske restlevetid ud fra alder og køn, baseret på Danmarks Statistiks dødelighedstavler.",
         "twitter:image": "https://levetidsberegner.dk/og-image.png",
-        "twitter:title": "Hvor mange år har jeg tilbage?"
+        "twitter:title": "Hvor lang tid har jeg tilbage?"
       },
       "canonical": [
         "https://levetidsberegner.dk/hvor-lang-tid-har-jeg-tilbage"

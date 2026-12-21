@@ -20,10 +20,10 @@ export const ROUTE_META = {
     noindex: false,
   },
   '/hvor-lang-tid-har-jeg-tilbage': {
-    title: 'Hvor mange år har jeg tilbage? Beregn din restlevetid',
+    title: 'Hvor lang tid har jeg tilbage? Beregn din restlevetid',
     description: 'Hvor mange år har du statistisk tilbage? Se restlevetiden for din alder og dit køn i Danmarks Statistiks tavler.',
     keywords: 'hvor mange år har jeg tilbage, restlevetid, resterende levetid, hvor lang tid har jeg tilbage',
-    ogTitle: 'Hvor mange år har jeg tilbage?',
+    ogTitle: 'Hvor lang tid har jeg tilbage?',
     ogDescription: 'Se din statistiske restlevetid ud fra alder og køn, baseret på Danmarks Statistiks dødelighedstavler.',
     breadcrumbs: [HOME, { name: 'Hvor lang tid har jeg tilbage', url: '/hvor-lang-tid-har-jeg-tilbage' }],
     noindex: false,

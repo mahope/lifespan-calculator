@@ -41,12 +41,22 @@ test.describe('programmatic pages', () => {
     expect(locs.filter((l) => l.includes('/restlevetid/'))).toHaveLength(142);
   });
 
+  test('the remaining life table links to the explanation of expected age at death', async ({ page }) => {
+    await page.route(/^https?:\/\/(?!127\.0\.0\.1)/, (r) => r.abort());
+    await page.goto('/restlevetid');
+    await expect(page.locator('main a[href="/dodsalder-calculator"]')).toBeVisible();
+  });
+
   test('the calculator result links to the matching page', async ({ page }) => {
     await page.route(/^https?:\/\/(?!127\.0\.0\.1)/, (r) => r.abort());
     await page.goto('/');
     await page.getByLabel('Din alder:').fill('45');
     await page.getByRole('radio', { name: 'Mand', exact: true }).click();
     await page.getByRole('button', { name: 'Beregn levetid' }).click();
+    await expect(page.getByRole('link', { name: 'Se din forventede dødsalder' })).toHaveAttribute(
+      'href',
+      '/dodsalder-calculator',
+    );
     await expect(page.getByRole('link', { name: /Se restlevetiden for en 45-årig mand/ })).toHaveAttribute(
       'href',
       '/restlevetid/45-aarig-mand',

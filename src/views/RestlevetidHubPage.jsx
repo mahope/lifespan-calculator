@@ -63,7 +63,8 @@ const RestlevetidHubPage = () => {
           <p>
             Restlevetiden er det gennemsnitlige antal år, en person på alderen har tilbage, hvis dødeligheden forbliver som
             i {a45.period}. Forventet alder er alderen plus restlevetiden. Tallene er statistik for alle danskere af samme
-            køn og alder, ikke en forudsigelse for den enkelte.
+            køn og alder, ikke en forudsigelse for den enkelte.{' '}
+            <a href="/dodsalder-calculator" className="link">Læs om din forventede dødsalder</a>.
           </p>
           <p>
             Kilde: Danmarks Statistik, tabel HISB8 (dødelighedstavle for 2-års perioden {a45.period}), opdateret {a45.tableUpdated} og hentet {a45.retrieved}.

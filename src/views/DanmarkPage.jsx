@@ -38,6 +38,7 @@ const examples = [
   [47, 'mand'],
   [47, 'kvinde'],
   [48, 'mand'],
+  [48, 'kvinde'],
 ];
 
 const DanmarkPage = () => (

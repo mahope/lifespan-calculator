@@ -7,8 +7,6 @@ import { answerFirst } from '../utils/answerFirst';
 import { LIFE_TABLE_META } from '../utils/lifeTableDK';
 import { countryTableRetrieved, lifeExpectancyData as le } from '../utils/lifeExpectancyData';
 
-const fmtLE = (n) => n.toFixed(1).replace('.', ',');
-
 const CHALLENGES = [
   ['Rygning:', 'Danmark har stadig en højere rygefrekvens end mange andre vestlige lande'],
   ['Alkohol:', 'Højt alkoholforbrug påvirker levetiden negativt'],
@@ -54,7 +52,7 @@ const DanmarkPage = () => (
       <div className="card-content space-y-8">
         <p className="prose-page">
           Tallene her er den danske middellevetid fra Danmarks Statistiks dødelighedstavler
-          (tabel HISB8, {LIFE_TABLE_META.period}). Det er de samme tavler, som levetidsberegneren bruger.
+          (tabel HISB8, {LIFE_TABLE_META.period}). Det er de samme tavler, som levetidsberegneren bruger.{' '}
           <a className="link" href={LIFE_TABLE_META.sourceUrl}>Hent de danske tal hos Danmarks Statistik</a> (hentet {LIFE_TABLE_META.retrieved}).
           Tallene for nabolandene er fra{' '}
           <a className="link" href="https://ec.europa.eu/eurostat/databrowser/view/demo_mlexpec/default/table">Eurostat</a> (hentet {countryTableRetrieved}).
@@ -64,9 +62,9 @@ const DanmarkPage = () => (
             <h3 className="fig mb-2 text-lg font-semibold">Danske tal ved fødslen ({le.Denmark.year})</h3>
             <Rows
               rows={[
-                ['Kvinder:', `${fmtLE(le.Denmark.female)} år`],
-                ['Mænd:', `${fmtLE(le.Denmark.male)} år`],
-                ['Gennemsnit af mænd og kvinder (beregnet):', `${fmtLE((le.Denmark.male + le.Denmark.female) / 2)} år`],
+                ['Kvinder:', `${fmtYears(le.Denmark.female)} år`],
+                ['Mænd:', `${fmtYears(le.Denmark.male)} år`],
+                ['Gennemsnit af mænd og kvinder (beregnet):', `${fmtYears((le.Denmark.male + le.Denmark.female) / 2)} år`],
               ]}
             />
           </div>
@@ -74,9 +72,9 @@ const DanmarkPage = () => (
             <h3 className="fig mb-2 text-lg font-semibold">Sammenligning med nabolande</h3>
             <Rows
               rows={[
-                [`Sverige (${le.Sweden.year}):`, `${fmtLE(le.Sweden.total)} år`],
-                [`Norge (${le.Norway.year}):`, `${fmtLE(le.Norway.total)} år`],
-                [`Finland (${le.Finland.year}):`, `${fmtLE(le.Finland.total)} år`],
+                [`Sverige (${le.Sweden.year}):`, `${fmtYears(le.Sweden.total)} år`],
+                [`Norge (${le.Norway.year}):`, `${fmtYears(le.Norway.total)} år`],
+                [`Finland (${le.Finland.year}):`, `${fmtYears(le.Finland.total)} år`],
               ]}
             />
           </div>

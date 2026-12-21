@@ -35,6 +35,14 @@ describe('restlevetid data loader (DST HISB8)', () => {
     expect(restlevetidFacts(90, 'kvinde').e).toBe(4.6)
   })
 
+  it('rounds the HISB8 example consistently before and after adding age', () => {
+    const { e, expectedAge } = restlevetidFacts(60, 'mand')
+    expect(e).toBe(22.85)
+    expect(expectedAge).toBeCloseTo(60 + 22.85, 5)
+    expect(fmtYears(e)).toBe('22,9')
+    expect(fmtYears(expectedAge)).toBe('82,9')
+  })
+
   it('derives expected age, the other sex and the average from the same table', () => {
     const f = restlevetidFacts(45, 'mand')
     expect(f.expectedAge).toBeCloseTo(81.44, 5)

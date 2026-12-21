@@ -37,6 +37,7 @@ const Rows = ({ rows }) => (
 const examples = [
   [47, 'mand'],
   [47, 'kvinde'],
+  [48, 'mand'],
 ];
 
 const DanmarkPage = () => (

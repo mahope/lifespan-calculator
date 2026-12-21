@@ -26,6 +26,10 @@ test.describe('programmatic pages', () => {
       expect(html).toContain(`<title>${title}</title>`);
       expect(html).toContain(`<link rel="canonical" href="https://levetidsberegner.dk${route}"`);
       expect(html).toContain('<meta name="robots" content="index, follow"');
+      if (route.startsWith('/restlevetid/')) {
+        expect(html).toContain(`<meta name="description" content="${title}.`);
+        expect(html).toContain('href="https://www.statbank.dk/HISB8"');
+      }
       expect(html).toMatch(/<h1[\s>]/);
       expect(html).not.toMatch(/<script\b[^>]*\bsrc="\/_astro\//);
     });

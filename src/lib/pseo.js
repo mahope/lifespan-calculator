@@ -64,6 +64,7 @@ export function restlevetidFacts(age, sex) {
       probability: survivors[toAge] / survivors[age],
     })),
     period: LIFE_TABLE_META.period,
+    sourceUrl: LIFE_TABLE_META.sourceUrl,
     tableUpdated: LIFE_TABLE_META.tableUpdated.slice(0, 10),
     retrieved: LIFE_TABLE_META.retrieved,
   }
@@ -72,14 +73,15 @@ export function restlevetidFacts(age, sex) {
 export function restlevetidMeta(age, sex) {
   const f = restlevetidFacts(age, sex)
   const { noun, plural } = SEXES[sex]
+  const title = `Restlevetid for en ${age}-årig ${noun}: ${fmtYears(f.e)} år`
   const route = restlevetidRoute(age, sex)
   return {
-    title: `Restlevetid for en ${age}-årig ${noun}: ${fmtYears(f.e)} år`,
+    title,
     description:
-      `Restlevetid for en ${age}-årig ${noun}: ${fmtYears(f.e)} år. Forventet alder: ${fmtYears(f.expectedAge)} år. ` +
+      `${title}. Forventet alder: ${fmtYears(f.expectedAge)} år. ` +
       `${SEXES[sex].other === 'mand' ? 'Mænd' : 'Kvinder'} på ${age}: ${fmtYears(f.eOther)} år. Danmarks Statistik (HISB8, ${f.period}).`,
     keywords: `restlevetid ${age} årig ${noun}, restlevetid ${plural}, forventet restlevetid, forventet levealder ${age} år`,
-    ogTitle: `Restlevetid for en ${age}-årig ${noun}: ${fmtYears(f.e)} år`,
+    ogTitle: title,
     ogDescription: `Forventet restlevetid og forventet alder for en ${age}-årig ${noun}, fra Danmarks Statistiks dødelighedstavler.`,
     breadcrumbs: [
       { name: 'Forside', url: '/' },

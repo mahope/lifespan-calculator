@@ -18,7 +18,7 @@ Four levels, from fast to slow. All of them run on every pull request.
   added at runtime and the HTML now carries) and `ADDED_ROUTES` (the two hubs, `/restlevetid` and `/forventet-levealder`;
   with the programmatic pages they are the sitemap URLs after the SPA's). `checkAddedPages` checks that each hub and
   every programmatic page is built with its own title, description, `index, follow` and a self-referencing canonical. A unit test restores the
-  original page and social titles for `/hvor-lang-tid-har-jeg-tilbage` in a copy of the fixture before comparing it with
+  original page and social titles for `/hvor-lang-tid-har-jeg-tilbage` and the original keywords for `/pensionsalder` in a copy of the fixture before comparing it with
   `e2e/fixtures/legacy-prod/`. Changing a title or description on purpose means updating the fixture in the same commit.
 - `scripts/check-js-budget.mjs` fails the build when a content page (`CONTENT_PAGES`) loads a script file from the
   site or has an island, or when `/`, `/pensionsalder` or `/embed` exceed their brotli budget (`ISLAND_BUDGET`).

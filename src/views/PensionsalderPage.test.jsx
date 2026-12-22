@@ -4,7 +4,7 @@ import { createRoot } from 'react-dom/client';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import PensionsalderPage from './PensionsalderPage';
 import { FAQ, faqJsonLd } from '../utils/pensionFaq';
-import { PENSION_AGE_ROWS, folkepensionAgeOn } from '../utils/pension';
+import { PENSION_AGE_ROWS, folkepensionAgeOn, folkepensionDate } from '../utils/pension';
 
 globalThis.IS_REACT_ACT_ENVIRONMENT = true;
 
@@ -134,5 +134,18 @@ describe('PensionsalderPage', () => {
     }
     expect(faqJsonLd['@type']).toBe('FAQPage');
     expect(faqJsonLd.mainEntity.map((e) => [e.name, e.acceptedAnswer.text])).toEqual(FAQ);
+  });
+
+  it('names the birth years that reach the pension age in 2027-2030 as the calculator computes them', () => {
+    const answer = FAQ.find(([q]) => q === 'Hvem når folkepensionsalderen i 2027?')[1];
+    const yearReached = (date) => folkepensionDate(date).date.getFullYear();
+    for (const birthYear of [1960, 1961, 1962]) {
+      const year = yearReached(`${birthYear}-01-01`);
+      expect(yearReached(`${birthYear}-12-31`)).toBe(year);
+      // The first year named after "født i <birthYear>" is the year the age is reached.
+      expect(answer.split(`født i ${birthYear}`)[1].match(/\b20\d\d\b/)[0]).toBe(String(year));
+    }
+    expect(answer).toContain('Ingen når den i 2030');
+    expect([yearReached('1962-12-31'), yearReached('1963-01-01')]).toEqual([2029, 2031]);
   });
 });

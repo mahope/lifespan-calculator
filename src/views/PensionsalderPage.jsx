@@ -160,7 +160,9 @@ const PensionsalderPage = ({ form = <PensionForm /> }) => (
         <SectionHeader level={2} title="Folkepensionsalder efter fødselsår" />
         <div className="card-content space-y-5">
           <p className="prose-page">
-            Alderen følger Lov om social pension, senest ændret ved Lov nr. 703 af 20. juni 2025 (70 år fra årgang 1971; de øvrige aldre stammer fra tidligere ændringer), og svarer til oplysningerne på borger.dk.
+            Alderen følger Lov om social pension, senest ændret ved Lov nr. 703 af 20. juni 2025 (70 år fra årgang 1971; de øvrige aldre stammer fra tidligere ændringer), og svarer til oplysningerne på{' '}
+            <a href="https://www.borger.dk/pension-og-efterloen/folkepension/foer-du-gaar-paa-folkepension" className="link">borger.dk</a>{' '}
+            (tjekket 22. december 2026).
           </p>
           <table className="w-full max-w-md text-[0.9375rem]">
             <caption className="sr-only">Folkepensionsalder efter fødselsdato</caption>

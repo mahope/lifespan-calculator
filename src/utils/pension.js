@@ -1,5 +1,5 @@
 // Danish statutory state-pension age (folkepensionsalder) by birth date.
-// Source: borger.dk "Før du går på folkepension", as of 2026-11-05, and
+// Source: borger.dk "Før du går på folkepension", as of 2026-12-22, and
 // Lov nr. 703 af 20. juni 2025 (69 for births 1967-1970, 70 from 1971):
 //   1939-07-01..1953 → 65, 1954 H1 → 65½, 1954 H2 → 66, 1955 H1 → 66½,
 //   1955 H2-1962 → 67, 1963-1966 → 68, 1967-1970 → 69, 1971+ → 70.
@@ -7,7 +7,7 @@
 // range of the pension page (MIN_BIRTH in PensionsalderPage.jsx), so `pensionAgeFor`
 // returns 65 for every year up to 1953 and must not be used for them. The age can be
 // raised further by law for those born 1975 or later.
-// Efterløn (borger.dk, same date): 1956 H2-1958 → 63, 1959 H1 → 63½,
+// Efterløn (borger.dk, as of 2026-11-05): 1956 H2-1958 → 63, 1959 H1 → 63½,
 // 1959 H2-1962 → 64, 1963-1966 → 65, 1967-1970 → 66; later cohorts are not fixed.
 
 import { calculatePreciseAge, parseLocalDate } from './lifespanMath';

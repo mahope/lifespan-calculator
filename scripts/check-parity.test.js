@@ -10,11 +10,13 @@ const reference = JSON.parse(readFileSync(new URL('./fixtures/spa-parity.json', 
 // The production SPA (e2e/fixtures/legacy-prod) is an independent second copy of the old site.
 const LEGACY = fileURLToPath(new URL('../e2e/fixtures/legacy-prod/', import.meta.url))
 
-// The archived build predates the new question in the page and social titles.
+// The archived build predates the new question in the page and social titles, and the 2027 keyword on /pensionsalder.
 const legacyReference = structuredClone(reference)
 const timePage = legacyReference.routes['/hvor-lang-tid-har-jeg-tilbage']
 timePage.title = ['Hvor mange år har jeg tilbage? Beregn din restlevetid']
 for (const key of ['og:title', 'og:image:alt', 'twitter:title']) timePage.meta[key] = 'Hvor mange år har jeg tilbage?'
+const pensionPage = legacyReference.routes['/pensionsalder']
+pensionPage.meta.keywords = pensionPage.meta.keywords.replace('pensionsalder 2027', 'pensionsalder 2026')
 
 describe('the SPA reference', () => {
   it('covers every route and the sitemap', () => {

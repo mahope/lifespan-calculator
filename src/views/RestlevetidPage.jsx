@@ -1,5 +1,4 @@
 import React from 'react';
-import { LIFE_TABLE_META } from '../data/lifeTableDK.generated.js';
 import PageShell from '../components/PageShell';
 import SectionHeader from '../components/SectionHeader';
 import AnswerFirst from '../components/AnswerFirst';
@@ -133,8 +132,8 @@ const RestlevetidPage = ({ age, sex }) => {
             gennemsnit ofte med at leve lidt længere, end tallet viser.
           </p>
           <p>
-            Kilde: <a className="link" href={LIFE_TABLE_META.sourceUrl}>Danmarks Statistik, tabel HISB8</a>{' '}
-            (dødelighedstavle for {f.period}), opdateret {f.tableUpdated} og hentet {f.retrieved}.
+            Kilde: <a className="link" href={f.sourceUrl}>Danmarks Statistik, tabel HISB8</a>{' '}
+            (dødelighedstavle for perioden {f.period}), opdateret {f.tableUpdated} og hentet {f.retrieved}.
             Forventet alder er alder plus restlevetid.
           </p>
           <p>

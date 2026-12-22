@@ -2,9 +2,9 @@ import React from 'react';
 
 const PROMOS = [
   {
-    title: 'Beregner.dk',
-    description: 'Gratis beregnere til el, løn, BMI, feriepenge, børnepenge og SU.',
-    url: 'https://beregner.holstjensen.eu',
+    title: 'MinBeregner.dk',
+    description: 'Gratis beregnere til el, løn efter skat, BMI, feriepenge, børnepenge og SU.',
+    url: 'https://minberegner.dk',
   },
   {
     title: 'WhiteNoise.dk',
@@ -22,9 +22,9 @@ const PROMOS = [
     url: 'https://pakkeliste.com',
   },
   {
-    title: 'Mahope.dk',
+    title: 'Mahoje',
     description: 'Freelance webudvikling og digitale løsninger.',
-    url: 'https://mahope.dk',
+    url: 'https://mahoje.dk',
   },
 ];
 

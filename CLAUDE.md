@@ -121,7 +121,9 @@ main color scheme uses HSL custom properties (see `:root` / `.dark`).
   unknown paths get `404.html` with status 404 and noindex, a missing `/_astro/*` or `/assets/*` file a
   short `no-store` text 404); `/x.html`, `/x/index.html`, `/index.html` and the policy pages with a slash
   redirect 301 to the clean URL; `/_astro/*` is immutable, everything else `no-cache` (the `?` default);
-  security headers on every response, also errors. Framing: `X-Frame-Options: SAMEORIGIN` everywhere except
+  security headers on every response, also errors, including a `Content-Security-Policy-Report-Only` (nothing is
+  blocked or reported to a server; a new external host must be added there, tested in `e2e/security-headers.e2e.js`;
+  HSTS comes from Cloudflare, so the Caddyfile sets none). Framing: `X-Frame-Options: SAMEORIGIN` everywhere except
   `/embed`, which sends `Content-Security-Policy: frame-ancestors *` and `X-Robots-Tag: noindex` (tested end
   to end in `e2e/embed.e2e.js` against the real Caddyfile).
 - Head and SEO: each page's title, description, canonical, Open Graph/Twitter tags and JSON-LD are written

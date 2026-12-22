@@ -42,9 +42,11 @@ håndskrevne tal.
 | `/forventet-levealder` | hub: alle kommuner rangeret | HISBK |
 | `/forventet-levealder/<kommune>` | én side pr. kommune med tal (94; DST udelader nogle små kommuner): mænd, kvinder, rang, spredning, nabo-kommuner, landstal for samme periode | HISBK |
 
-På alderssiderne står restlevetiden i titlen uden årstal. Perioden, kildelinket og hentedatoen står ved forklaringen på siden. Danmark-siden og guiden om tid tilbage viser regneeksempler fra samme HISB8-udtræk.
+På alderssiderne står restlevetiden i titlen uden årstal, fx "Restlevetid for en 45-årig mand: 36,4 år". Perioden,
+kildelinket og hentedatoen står ved forklaringen på siden. Danmark-siden og guiden om tid tilbage viser regneeksempler
+fra samme HISB8-udtræk.
 
-Titlen indeholder tallet, fx "Restlevetid for en 45-årig mand: 36,4 år". Logikken ligger i
+Logikken ligger i
 `src/lib/pseo.js` (slugs, data, titler, rutelisten `PSEO_ROUTES`); `src/lib/restlevetidSlug.js` er den datafri del, som
 beregneren bruger til at linke fra et resultat til den matchende side. Siderne er `src/pages/restlevetid/[slug].astro` og
 `src/pages/forventet-levealder/[kommune].astro`. De kommer i sitemap'et via `scripts/gen-sitemap.mjs`, og fodlinjen på

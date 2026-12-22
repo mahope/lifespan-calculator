@@ -25,6 +25,19 @@ describe('/restlevetid/<alder>-aarig-<køn>', () => {
     expect(hrefs(html)).toContain(LIFE_TABLE_META.sourceUrl)
   })
 
+  it('follows the source URL in the dataset instead of repeating it', () => {
+    const original = LIFE_TABLE_META.sourceUrl
+    const moved = 'https://example.com/moved-table'
+    LIFE_TABLE_META.sourceUrl = moved
+    try {
+      const links = hrefs(renderToString(<RestlevetidPage age={45} sex="mand" />))
+      expect(links).toContain(moved)
+      expect(links).not.toContain(original)
+    } finally {
+      LIFE_TABLE_META.sourceUrl = original
+    }
+  })
+
   it('links the neighbouring ages and the hub, and only to pages that exist', () => {
     const links = hrefs(html)
     expect(links).toContain('/restlevetid/45-aarig-kvinde')

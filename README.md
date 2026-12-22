@@ -125,6 +125,9 @@ Se `docs/testing.md` for detaljer.
 - **Headers**: `X-Content-Type-Options`, `Referrer-Policy`, `Permissions-Policy` og
   `X-Frame-Options: SAMEORIGIN` på alle svar. `/embed` må indlejres overalt
   (`Content-Security-Policy: frame-ancestors *`) og har `X-Robots-Tag: noindex`.
+- **CSP (kun rapportering)**: `Content-Security-Policy-Report-Only` på alle svar. Den blokerer intet og sender
+  ingen rapporter; overtrædelser ses i browserkonsollen. En ny ekstern vært skal tilføjes i `Caddyfile`.
+  HSTS kommer fra Cloudflare, så `Caddyfile` sætter den ikke.
 - **Komprimering**: zstd og gzip.
 
 **Health-endpoint til Kuma og Dokploy**: `GET /api/health` svarer `200` med `ok` (`text/plain`). Filen er

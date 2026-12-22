@@ -7,12 +7,24 @@
 }
 
 # Sent with every response, error pages included.
+#
+# Content-Security-Policy is REPORT-ONLY: it blocks nothing, and there is no report-uri/report-to (no data
+# leaves the visitor's browser), so the browser console is the only report channel.
+# - 'unsafe-inline' (script): the pages carry inline scripts (share-link scrubber and third-party loader in
+#   ThirdPartyHead.astro, theme, service worker registration and theme switch in Base.astro, the copy button on
+#   /embed-levetidsberegner, Astro's island bootstrap). Follow-up before enforcing: move them to files or hash them.
+# - 'unsafe-inline' (style): Astro inlines the CSS.
+# - stats.mahoje.dk is the self-hosted Umami. The Google hosts are for AdSense and its consent message; Google
+#   only supports nonce-based CSP for AdSense, so this list is a starting point to check in the console.
+# - partner-ads.com is only linked to. CSP does not govern navigation, so it needs no entry.
+# - No frame-ancestors: browsers ignore it in report-only. Framing is X-Frame-Options and the /embed rule below.
 (security_headers) {
 	header {
 		X-Content-Type-Options nosniff
 		Referrer-Policy strict-origin-when-cross-origin
-		Permissions-Policy "geolocation=(), camera=(), microphone=()"
+		Permissions-Policy "geolocation=(), camera=(), microphone=(), payment=(), usb=()"
 		X-Frame-Options SAMEORIGIN
+		Content-Security-Policy-Report-Only "default-src 'self'; script-src 'self' 'unsafe-inline' https://stats.mahoje.dk https://*.googlesyndication.com https://*.doubleclick.net https://*.google.com https://*.googletagservices.com https://*.adtrafficquality.google https://*.gstatic.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' data: blob: https://*.googlesyndication.com https://*.doubleclick.net https://*.google.com https://*.adtrafficquality.google https://*.gstatic.com; font-src 'self' data: https://fonts.gstatic.com; connect-src 'self' https://stats.mahoje.dk https://*.googlesyndication.com https://*.doubleclick.net https://*.google.com https://*.adtrafficquality.google; frame-src 'self' https://*.googlesyndication.com https://*.doubleclick.net https://*.google.com https://*.adtrafficquality.google; object-src 'none'; base-uri 'self'; form-action 'self'"
 		-Server
 	}
 }

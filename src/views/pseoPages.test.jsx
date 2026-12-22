@@ -1,4 +1,5 @@
 import { describe, it, expect } from 'vitest'
+import { LIFE_TABLE_META } from '../data/lifeTableDK.generated.js'
 import { renderToString } from 'react-dom/server'
 import RestlevetidPage from './RestlevetidPage'
 import RestlevetidHubPage from './RestlevetidHubPage'
@@ -21,6 +22,7 @@ describe('/restlevetid/<alder>-aarig-<køn>', () => {
   it('shows the other sex and cites the source', () => {
     expect(text(html)).toContain('39,8 år')
     expect(text(html)).toContain('Danmarks Statistik, tabel HISB8')
+    expect(hrefs(html)).toContain(LIFE_TABLE_META.sourceUrl)
   })
 
   it('links the neighbouring ages and the hub, and only to pages that exist', () => {

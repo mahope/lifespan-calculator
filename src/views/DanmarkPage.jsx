@@ -7,20 +7,6 @@ import { answerFirst } from '../utils/answerFirst';
 import { LIFE_TABLE_META } from '../utils/lifeTableDK';
 import { countryTableRetrieved, lifeExpectancyData as le } from '../utils/lifeExpectancyData';
 
-const CHALLENGES = [
-  ['Rygning:', 'Danmark har stadig en højere rygefrekvens end mange andre vestlige lande'],
-  ['Alkohol:', 'Højt alkoholforbrug påvirker levetiden negativt'],
-  ['Stillesiddende livsstil:', 'Mange danskere får ikke nok motion'],
-  ['Stress:', 'Arbejdsrelateret stress påvirker mange danskeres sundhed'],
-];
-
-const STRENGTHS = [
-  ['Gratis sundhedssystem:', 'Universel adgang til behandling'],
-  ['Forebyggelse:', 'Stærk fokus på forebyggende sundhed'],
-  ['Cykelkultur:', 'Høj grad af fysisk aktivitet i hverdagen'],
-  ['Arbejds-liv balance:', 'Gode arbejdsvilkår og ferie'],
-];
-
 const Rows = ({ rows }) => (
   <dl>
     {rows.map(([label, value]) => (
@@ -57,6 +43,11 @@ const DanmarkPage = () => (
           Tallene for nabolandene er fra{' '}
           <a className="link" href="https://ec.europa.eu/eurostat/databrowser/view/demo_mlexpec/default/table">Eurostat</a> (hentet {countryTableRetrieved}).
         </p>
+        <p className="prose-page">
+          Middellevetiden ved fødslen er det antal år, en nyfødt i gennemsnit ville leve, hvis dødeligheden
+          ved hver alder forblev som i den målte periode. Ændrer dødeligheden sig over tid, kan den faktiske
+          levealder for de børn, der fødes i perioden, blive højere eller lavere.
+        </p>
         <div className="grid gap-x-12 gap-y-8 md:grid-cols-2">
           <div>
             <h3 className="fig mb-2 text-lg font-semibold">Danske tal ved fødslen ({le.Denmark.year})</h3>
@@ -77,34 +68,6 @@ const DanmarkPage = () => (
                 [`Finland (${le.Finland.year}):`, `${fmtYears(le.Finland.total)} år`],
               ]}
             />
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section className="card">
-      <SectionHeader level={2} title="Danske sundhedstrends" />
-      <div className="card-content space-y-8">
-        <p className="prose-page">
-          Danmarks levetid har været stigende gennem de sidste årtier, men hastigheden er aftaget i de seneste
-          år. Her er de vigtigste faktorer, der påvirker danske borgeres levetid:
-        </p>
-        <div className="grid gap-x-12 gap-y-8 lg:grid-cols-2">
-          <div>
-            <h3 className="fig text-lg font-semibold">Udfordringer i Danmark</h3>
-            <ul className="mt-3 list-disc space-y-3 pl-5 text-muted-foreground">
-              {CHALLENGES.map(([k, v]) => (
-                <li key={k}><strong className="text-foreground">{k}</strong> {v}</li>
-              ))}
-            </ul>
-          </div>
-          <div>
-            <h3 className="fig text-lg font-semibold">Danske styrker</h3>
-            <ul className="mt-3 list-disc space-y-3 pl-5 text-muted-foreground">
-              {STRENGTHS.map(([k, v]) => (
-                <li key={k}><strong className="text-foreground">{k}</strong> {v}</li>
-              ))}
-            </ul>
           </div>
         </div>
       </div>

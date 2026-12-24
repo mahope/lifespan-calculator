@@ -93,9 +93,7 @@ export function roundYears(years) {
 }
 
 /** Years with one decimal and a decimal comma: "77,8". */
-export function formatYears(years) {
-  return years.toLocaleString('da-DK', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
-}
+export { fmtYears as formatYears } from '../lib/formatYears.js';
 
 /** Signed years in Danish number format: "+4,5 år", "-0,5 år", "0 år". */
 export function formatSignedYears(years) {

@@ -61,11 +61,11 @@
     },
     "/hvor-lang-tid-har-jeg-tilbage": {
       "title": [
-        "Hvor lang tid har jeg tilbage? Beregn din restlevetid"
+        "Hvor lang tid har jeg tilbage? Se antal år ud fra din alder"
       ],
       "meta": {
         "author": "Mads Holst Jensen",
-        "description": "Hvor mange år har du statistisk tilbage? Se restlevetiden for din alder og dit køn i Danmarks Statistiks tavler.",
+        "description": "Hvor lang tid har jeg tilbage? Se, hvor mange år du i gennemsnit har tilbage ud fra alder og køn, og hvordan du læser tallene fra Danmarks Statistik.",
         "keywords": "hvor mange år har jeg tilbage, restlevetid, resterende levetid, hvor lang tid har jeg tilbage",
         "language": "Danish",
         "og:description": "Se din statistiske restlevetid ud fra alder og køn, baseret på Danmarks Statistiks dødelighedstavler.",
@@ -93,7 +93,7 @@
           "@type": "WebApplication",
           "name": "Levetidsberegner",
           "url": "https://levetidsberegner.dk/hvor-lang-tid-har-jeg-tilbage",
-          "description": "Hvor mange år har du statistisk tilbage? Se restlevetiden for din alder og dit køn i Danmarks Statistiks tavler.",
+          "description": "Hvor lang tid har jeg tilbage? Se, hvor mange år du i gennemsnit har tilbage ud fra alder og køn, og hvordan du læser tallene fra Danmarks Statistik.",
           "applicationCategory": "UtilitiesApplication",
           "operatingSystem": "Any",
           "offers": {

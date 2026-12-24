@@ -4,6 +4,7 @@
 // Loaded by plain Node (astro.config.mjs, scripts/gen-sitemap.mjs): relative imports carry the .js extension.
 import { LIFE_TABLE_DK, LIFE_TABLE_META } from '../data/lifeTableDK.generated.js'
 import { REGIONAL_DK } from '../data/lifeTableExtras.generated.js'
+import { fmtYears } from './formatYears.js'
 
 import {
   MIN_AGE,
@@ -24,7 +25,7 @@ export const SEXES = {
   kvinde: { key: 'female', noun: 'kvinde', plural: 'kvinder', other: 'mand' },
 }
 
-export const fmtYears = (n) => n.toFixed(1).replace('.', ',')
+export { fmtYears }
 export const fmtPct = (p) => `${(p * 100).toFixed(p < 0.1 || p > 0.9 ? 1 : 0).replace('.', ',')} %`
 
 // "2021-2025" -> "2021-25"

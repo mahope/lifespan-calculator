@@ -10,9 +10,11 @@ const reference = JSON.parse(readFileSync(new URL('./fixtures/spa-parity.json', 
 // The production SPA (e2e/fixtures/legacy-prod) is an independent second copy of the old site.
 const LEGACY = fileURLToPath(new URL('../e2e/fixtures/legacy-prod/', import.meta.url))
 
-// The archived build predates the new question in the page and social titles.
+// The archived build predates the new titles and description of this page, so the originals are restored here.
 const legacyReference = structuredClone(reference)
 const timePage = legacyReference.routes['/hvor-lang-tid-har-jeg-tilbage']
+timePage.meta.description = 'Hvor mange år har du statistisk tilbage? Se restlevetiden for din alder og dit køn i Danmarks Statistiks tavler.'
+timePage.jsonLd[0].description = timePage.meta.description
 timePage.title = ['Hvor mange år har jeg tilbage? Beregn din restlevetid']
 for (const key of ['og:title', 'og:image:alt', 'twitter:title']) timePage.meta[key] = 'Hvor mange år har jeg tilbage?'
 
@@ -21,7 +23,7 @@ describe('the SPA reference', () => {
     expect(Object.keys(reference.routes).sort()).toEqual(ROUTES.filter((r) => !ADDED_ROUTES.includes(r)).sort())
     expect(reference.sitemap).toHaveLength(ROUTES.length - ADDED_ROUTES.length - 1)
   })
-  it('matches the archived production build with its original titles', () => {
+  it('matches the archived production build with its original titles and description', () => {
     // The SPA had no FAQPage in its HTML, so nothing counts as added here.
     expect(compare(legacyReference, LEGACY, { added: {}, addedRoutes: [], pseoRoutes: [] })).toEqual([])
   })

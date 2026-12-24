@@ -2,6 +2,7 @@
 // 200 at the clean URL, own title and self-referencing canonical, the DST figure in the raw HTML, no script
 // file, listed in the sitemap, and unknown slugs get the 404 page.
 import { test, expect } from '@playwright/test';
+import { LIFE_TABLE_META } from '../src/data/lifeTableDK.generated.js';
 
 test.use({ baseURL: `http://127.0.0.1:${process.env.E2E_PORT}` });
 
@@ -22,6 +23,10 @@ test.describe('programmatic pages', () => {
       expect(html).toContain(`<title>${title}</title>`);
       expect(html).toContain(`<link rel="canonical" href="https://levetidsberegner.dk${route}"`);
       expect(html).toContain('<meta name="robots" content="index, follow"');
+      if (route.startsWith('/restlevetid/')) {
+        expect(html).toContain(`<meta name="description" content="${title}.`);
+        expect(html).toContain(`href="${LIFE_TABLE_META.sourceUrl}"`);
+      }
       expect(html).toMatch(/<h1[\s>]/);
       expect(html).not.toMatch(/<script\b[^>]*\bsrc="\/_astro\//);
     });

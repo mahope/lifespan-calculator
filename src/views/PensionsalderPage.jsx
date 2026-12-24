@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import PageShell from '../components/PageShell';
 import SectionHeader from '../components/SectionHeader';
 import { PENSION_AGE_ROWS, efterloenAgeOn, folkepensionAgeOn, pensionOutlook } from '../utils/pension';
+import { fmtYears } from '../lib/formatYears.js';
 import { FAQ } from '../utils/pensionFaq';
 import { parseLocalDate, toLocalISODate } from '../utils/lifespanMath';
 import { LIFE_TABLE_META } from '../data/lifeTableDK.generated';
@@ -11,7 +12,6 @@ const MIN_BIRTH = '1939-07-01';
 
 const plural = (n, one, many) => `${n} ${n === 1 ? one : many}`;
 const fmtDate = (d) => d.toLocaleDateString('da-DK', { day: 'numeric', month: 'long', year: 'numeric' });
-const fmtYears = (n) => n.toLocaleString('da-DK', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
 const fmtAge = (years, months) => (months ? `${years}½ år` : `${years} år`);
 const splitAge = (age) => [Math.floor(age), age % 1 ? 6 : 0];
 

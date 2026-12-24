@@ -24,13 +24,24 @@
     U+2212, U+2215, U+FEFF, U+FFFD;
 }
 
-/* Metric-matched fallbacks so the swap to the web fonts causes no layout shift. */
+/* Metric-matched fallbacks so the swap to the web fonts causes no layout shift.
+   Android has neither Arial nor Georgia and needs its own pair; Liberation Sans has the widths of Arial (Linux).
+   For Arial, Roboto and Noto Serif, size-adjust is web font width / device font width on the text of this site. */
 @font-face {
   font-family: 'Inter Fallback';
-  src: local('Arial');
-  size-adjust: 107.12%;
-  ascent-override: 90.2%;
-  descent-override: 22.48%;
+  src: local('Arial'), local('Liberation Sans');
+  size-adjust: 106.5%;
+  ascent-override: 90.96%;
+  descent-override: 22.65%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: 'Inter Fallback Android';
+  src: local('Roboto'), local('Roboto-Regular');
+  size-adjust: 107.25%;
+  ascent-override: 90.33%;
+  descent-override: 22.49%;
   line-gap-override: 0%;
 }
 
@@ -43,11 +54,20 @@
   line-gap-override: 0%;
 }
 
+@font-face {
+  font-family: 'Source Serif Fallback Android';
+  src: local('Noto Serif'), local('NotoSerif');
+  size-adjust: 100.8%;
+  ascent-override: 102.8%;
+  descent-override: 33.2%;
+  line-gap-override: 0%;
+}
+
 @custom-variant dark (&:is(.dark *));
 
 @theme {
-  --font-sans: Inter, 'Inter Fallback', system-ui, -apple-system, sans-serif;
-  --font-serif: 'Source Serif 4', 'Source Serif Fallback', Georgia, serif;
+  --font-sans: Inter, 'Inter Fallback', 'Inter Fallback Android', system-ui, -apple-system, sans-serif;
+  --font-serif: 'Source Serif 4', 'Source Serif Fallback', 'Source Serif Fallback Android', Georgia, serif;
 
   --color-border: hsl(var(--border));
   --color-input: hsl(var(--input));

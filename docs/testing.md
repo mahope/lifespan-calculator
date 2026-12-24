@@ -18,8 +18,9 @@ Four levels, from fast to slow. All of them run on every pull request.
   added at runtime and the HTML now carries) and `ADDED_ROUTES` (the two hubs, `/restlevetid` and `/forventet-levealder`;
   with the programmatic pages they are the sitemap URLs after the SPA's). `checkAddedPages` checks that each hub and
   every programmatic page is built with its own title, description, `index, follow` and a self-referencing canonical. A unit test restores the
-  original page and social titles for `/hvor-lang-tid-har-jeg-tilbage` in a copy of the fixture before comparing it with
-  `e2e/fixtures/legacy-prod/`. Changing a title or description on purpose means updating the fixture in the same commit.
+  original page title, social titles, description and JSON-LD description for `/hvor-lang-tid-har-jeg-tilbage` in a copy
+  of the fixture before comparing it with `e2e/fixtures/legacy-prod/`. Changing a title or description on purpose means
+  updating the fixture in the same commit, and restoring the original value in that test (`scripts/check-parity.test.js`).
 - `scripts/check-js-budget.mjs` fails the build when a content page (`CONTENT_PAGES`) loads a script file from the
   site or has an island, or when `/`, `/pensionsalder` or `/embed` exceed their brotli budget (`ISLAND_BUDGET`).
   Inline bootstrap scripts and the analytics script do not count.
@@ -52,7 +53,8 @@ codes, redirects and headers are exactly production's. This needs Docker. The po
   `/x/index.html` and `/index.html` still land on the page; hashed files are immutable and a missing one is a
   short uncached 404.
 - `pseo.e2e.js`: the hubs and sample programmatic pages through Caddy (200, own title, canonical, `index, follow`, no
-  script file, 404 for slugs outside the data, listed once in the sitemap), the calculator's link to the matching page,
+  script file, 404 for slugs outside the data, listed once in the sitemap; the age pages also
+  their description and source link), the calculator's link to the matching page,
   and links to the expected age at death from both the result and the remaining life table.
 - `content-parity.e2e.js`: every page shows the same visible text, links and headings as the SPA did
   (`e2e/fixtures/spa-rendered.json`, captured from the SPA build of master `ddb8c1c` in the same browser setup).
@@ -128,6 +130,8 @@ median of three runs on `/` has an LCP above 1.5 s or a CLS above 0.1, or when a
 file from the site (the `/embed` preview iframe on `/embed-levetidsberegner` is a separate document and is not
 counted). Umami and AdSense requests are blocked. It prints the runs and medians as JSON (`BUDGET_OUT` writes them to a
 file; CI uploads it as the `lighthouse-budget` artifact).
+CLS depends on the fonts installed on the machine: the text is laid out in the fallbacks from `src/index.css` until the
+web fonts arrive, so without Arial, Liberation Sans or Roboto it is measured with a font few visitors have.
 
 DevTools throttling applies the slow 4G and 4x CPU profile to the real page load. The default simulated
 throttling is not used: against a local server the fonts and the island scripts finish before the first paint,

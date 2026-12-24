@@ -132,8 +132,9 @@ const RestlevetidPage = ({ age, sex }) => {
             gennemsnit ofte med at leve lidt længere, end tallet viser.
           </p>
           <p>
-            Kilde: Danmarks Statistik, <a href={f.sourceUrl} className="link">tabel HISB8</a> (dødelighedstavle for perioden {f.period}), opdateret {f.tableUpdated} og hentet {f.retrieved}.
-            Forventet alder er alder plus restlevetid.
+            Kilde: <a href={f.sourceUrl} className="link">Danmarks Statistik, tabel HISB8</a> (dødelighedstavle for perioden {f.period}), opdateret {f.tableUpdated} og hentet {f.retrieved}.
+            Forventet alder er alder plus restlevetid. Se også{' '}
+            <a className="link" href="/levetid-beregner-danmark">levealderen i Danmark ved fødslen</a>.
           </p>
           <p>
             <a href="/" className="btn btn-primary">Beregn din egen restlevetid ud fra alder, køn og livsstil</a>

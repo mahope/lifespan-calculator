@@ -130,6 +130,8 @@ median of three runs on `/` has an LCP above 1.5 s or a CLS above 0.1, or when a
 file from the site (the `/embed` preview iframe on `/embed-levetidsberegner` is a separate document and is not
 counted). Umami and AdSense requests are blocked. It prints the runs and medians as JSON (`BUDGET_OUT` writes them to a
 file; CI uploads it as the `lighthouse-budget` artifact).
+CLS depends on the fonts installed on the machine: the text is laid out in the fallbacks from `src/index.css` until the
+web fonts arrive, so without Arial, Liberation Sans or Roboto it is measured with a font few visitors have.
 
 DevTools throttling applies the slow 4G and 4x CPU profile to the real page load. The default simulated
 throttling is not used: against a local server the fonts and the island scripts finish before the first paint,

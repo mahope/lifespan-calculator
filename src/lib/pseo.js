@@ -79,7 +79,7 @@ export function restlevetidMeta(age, sex) {
     title,
     description:
       `${title}. Forventet alder: ${fmtYears(f.expectedAge)} år. ` +
-      `${SEXES[sex].other === 'mand' ? 'Mænd' : 'Kvinder'} på ${age}: ${fmtYears(f.eOther)} år. Danmarks Statistik (HISB8, ${f.period}).`,
+      `${SEXES[sex].other === 'mand' ? 'Mænd' : 'Kvinder'} på ${age}: ${fmtYears(f.eOther)} års restlevetid. Danmarks Statistik (HISB8, ${f.period}).`,
     keywords: `restlevetid ${age} årig ${noun}, restlevetid ${plural}, forventet restlevetid, forventet levealder ${age} år`,
     ogTitle: title,
     ogDescription: `Forventet restlevetid og forventet alder for en ${age}-årig ${noun}, fra Danmarks Statistiks dødelighedstavler.`,

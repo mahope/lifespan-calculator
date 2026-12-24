@@ -108,7 +108,7 @@ describe('restlevetid titles', () => {
     expect(d).toContain('Restlevetid for en 45-årig mand')
     expect(d.length).toBeLessThanOrEqual(155)
     expect(d).toContain('36,4')
-    expect(d).toContain('39,8')
+    expect(d).toContain('39,8 års restlevetid')
     expect(d).toContain('81,4')
   })
 })

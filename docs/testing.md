@@ -53,7 +53,8 @@ codes, redirects and headers are exactly production's. This needs Docker. The po
   `/x/index.html` and `/index.html` still land on the page; hashed files are immutable and a missing one is a
   short uncached 404.
 - `pseo.e2e.js`: the hubs and sample programmatic pages through Caddy (200, own title, canonical, `index, follow`, no
-  script file, 404 for slugs outside the data, listed once in the sitemap), the calculator's link to the matching page,
+  script file, 404 for slugs outside the data, listed once in the sitemap; the age pages also
+  their description and source link), the calculator's link to the matching page,
   and links to the expected age at death from both the result and the remaining life table.
 - `content-parity.e2e.js`: every page shows the same visible text, links and headings as the SPA did
   (`e2e/fixtures/spa-rendered.json`, captured from the SPA build of master `ddb8c1c` in the same browser setup).

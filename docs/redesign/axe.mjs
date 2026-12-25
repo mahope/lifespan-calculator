@@ -1,6 +1,6 @@
 // axe-core over every route and the home result view, light and dark, at 390 and 1440 px.
-//   npm run build && AXE_CORE=/abs/path/to/axe-core/axe.min.js node docs/redesign/axe.mjs > axe.json
-// axe-core is not a dependency of the repo; install it outside the repo (`npm i axe-core@4.14.0 --ignore-scripts`).
+//   npm run build && AXE_CORE=$PWD/node_modules/axe-core/axe.min.js node docs/redesign/axe.mjs > axe.json
+// One-off measurement for the redesign (then with axe-core 4.14.0); the standing check is e2e/a11y.e2e.js.
 import { spawn } from 'node:child_process'
 import process from 'node:process'
 import { chromium } from '@playwright/test'

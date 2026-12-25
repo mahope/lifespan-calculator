@@ -49,6 +49,13 @@ codes, redirects and headers are exactly production's. This needs Docker. The po
 - `projection.e2e.js`: the projected-figure toggle (#92): period stays the default headline, keyboard operation (Space/Enter),
   reset on "Ny beregning", no toggle from entered age 70, nothing in the URL or storage, and a computed WCAG contrast check (>= 4.5:1) of the toggle text on the gradient in light and dark (axe cannot measure the gradient).
 - `share-privacy.e2e.js`: opens a new-style, an advanced and a legacy `b=` share link and records every request to the analytics origin (URL, headers, body). None may contain `g=`, `a=`, `b=`, `m=`, `lf=` or the birthdate, the pageview `u` is the clean path, the result still hydrates, and an unrelated `utm_source` still reaches analytics. The inline script in `src/layouts/Base.astro` that makes this true is also unit tested (`src/utils/shareQuery.test.js`).
+- `a11y.e2e.js`: axe (`axe-core`, pinned; every default rule plus `target-size`) on every page type and on the
+  calculator's form, result and share dialog, at 390 and 1440 px in light and dark. Links alone on their line or in a
+  table cell must also be at least 24 px high (class `link-alone` in `src/index.css`), which axe does not check. axe cannot judge
+  the text in the survival curve's SVG.
+- `keyboard.e2e.js`: the form with the keyboard only (Tab order, Enter submits, focus lands on the result heading) and the
+  share dialog (focus moves in, Tab wraps both ways, Escape, the close button and a click outside close it,
+  a drag from inside to outside does not, focus returns, and it stays on the download button while the image is made).
 - `static-contract.e2e.js`: `/robots.txt`, `/sitemap.xml`, `/privatlivspolitik`, a 404 for `/xyz` and 200 for
   `/api/health`. Every URL of the SPA (`scripts/fixtures/spa-parity.json`) answers 200 at the same address with its
   own canonical and its H1 and body text in the raw HTML; the sitemap lists the same URLs; `/x/`, `/x.html`,

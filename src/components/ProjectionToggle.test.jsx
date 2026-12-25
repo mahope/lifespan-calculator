@@ -11,6 +11,10 @@ import { computeResult } from '../utils/lifespanMath';
 import { buildShareParams } from '../utils/shareState';
 
 globalThis.IS_REACT_ACT_ENVIRONMENT = true;
+// jsdom has no showModal(); the real dialog is tested in e2e/keyboard.e2e.js.
+HTMLDialogElement.prototype.showModal ??= function showModal() {
+  this.open = true;
+};
 
 const NOW = new Date(2026, 10, 5, 12, 0, 0);
 const zero = { smoking: 0 };

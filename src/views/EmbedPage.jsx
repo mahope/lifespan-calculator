@@ -133,7 +133,7 @@ const EmbedPage = () => {
             href="https://levetidsberegner.dk/?utm_source=embed&utm_medium=widget"
             target="_blank"
             rel="noopener noreferrer"
-            className="text-primary underline underline-offset-2"
+            className="link-alone text-primary underline underline-offset-2"
           >
             Beregn mere detaljeret på levetidsberegner.dk
           </a>

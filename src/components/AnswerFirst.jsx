@@ -7,7 +7,7 @@ const AnswerFirst = ({ text, linkText }) => (
     <div className="card-content space-y-2">
       <p data-answer-first className="leading-relaxed text-foreground">{text}</p>
       <p className="text-sm">
-        <a href="/" className="text-primary underline">{linkText}</a>
+        <a href="/" className="link-alone text-primary underline">{linkText}</a>
       </p>
     </div>
   </section>

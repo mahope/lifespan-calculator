@@ -423,11 +423,11 @@ export const Calculator = () => {
                 .
               </p>
               <p className="mt-3 text-sm">
-                <a href="/dodsalder-calculator" className="link">Se din forventede dødsalder</a>
+                <a href="/dodsalder-calculator" className="link link-alone">Se din forventede dødsalder</a>
               </p>
               {restlevetidHref && (
                 <p className="mt-3 text-sm">
-                  <a href={restlevetidHref} className="link">
+                  <a href={restlevetidHref} className="link link-alone">
                     Se restlevetiden for en {Math.floor(parseFloat(resultData.age))}-årig{' '}
                     {resultData.gender === 'female' ? 'kvinde' : 'mand'} i Danmarks Statistiks tavle
                   </a>

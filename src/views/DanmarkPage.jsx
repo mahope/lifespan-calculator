@@ -19,6 +19,10 @@ const Rows = ({ rows }) => (
 );
 
 const examples = [
+  [29, 'mand'],
+  [29, 'kvinde'],
+  [30, 'mand'],
+  [30, 'kvinde'],
   [47, 'mand'],
   [47, 'kvinde'],
   [48, 'mand'],
@@ -28,8 +32,8 @@ const examples = [
 const DanmarkPage = () => (
   <PageShell
     route="/levetid-beregner-danmark"
-    title="Levealder i Danmark"
-    subtitle="Gennemsnitlig levealder og middellevetid for danske mænd og kvinder fra Danmarks Statistik"
+    title="Gennemsnitlig levealder i Danmark"
+    subtitle="Middellevetid for mænd og kvinder ifølge Danmarks Statistik"
   >
     <AnswerFirst text={answerFirst.danmark()} linkText="Beregn din egen levetid i levetidsberegneren" />
 
@@ -39,7 +43,8 @@ const DanmarkPage = () => (
         <p className="prose-page">
           Tallene her er den danske middellevetid fra Danmarks Statistiks dødelighedstavler
           (tabel HISB8, {LIFE_TABLE_META.period}). Det er de samme tavler, som levetidsberegneren bruger.{' '}
-          <a className="link" href={LIFE_TABLE_META.sourceUrl}>Hent de danske tal hos Danmarks Statistik</a> (hentet {LIFE_TABLE_META.retrieved}).
+          <a className="link" href={LIFE_TABLE_META.sourceUrl}>Hent de danske tal hos Danmarks Statistik</a>{' '}
+          (offentliggjort {LIFE_TABLE_META.tableUpdated.slice(0, 10)}, hentet {LIFE_TABLE_META.retrieved}).
           Tallene for nabolandene er fra{' '}
           <a className="link" href="https://ec.europa.eu/eurostat/databrowser/view/demo_mlexpec/default/table">Eurostat</a> (hentet {countryTableRetrieved}).
         </p>
@@ -79,6 +84,7 @@ const DanmarkPage = () => (
         <p className="prose-page">
           <a className="link" href="/forventet-levealder">Sammenlign levealderen i danske kommuner</a>.
           Tabellen viser middellevetiden ved fødslen for de kommuner, hvor der er tal.
+          Læs også om <a className="link" href="/livsstil-og-levetid">sammenhængen mellem livsstil og levetid</a>.
         </p>
       </div>
     </section>
@@ -89,6 +95,12 @@ const DanmarkPage = () => (
         <p>
           <a className="link" href="/hvor-lang-tid-har-jeg-tilbage">Hvor lang tid har jeg tilbage?</a>{' '}
           Se, hvorfor beregningen tager udgangspunkt i den alder, du allerede har nået.
+        </p>
+        <p>
+          Restlevetid er det gennemsnitlige antal år tilbage for personer, der allerede har nået
+          en bestemt alder. Læg restlevetiden til den alder for at få den statistisk forventede
+          levealder. Det giver et andet resultat end at trække din alder fra middellevetiden
+          ved fødslen, som også omfatter dødsfald før din alder.
         </p>
         <p>
           Her kan du sammenligne restlevetid og forventet alder. Følg linket for at se, hvor stor en
@@ -106,6 +118,9 @@ const DanmarkPage = () => (
             );
           })}
         </ul>
+        <p>
+          Find andre aldre i <a className="link" href="/restlevetid">tabellen over restlevetid efter alder og køn</a>.
+        </p>
         <p>
           <a href="/" className="btn btn-primary">Beregn din levetid ud fra danske tal</a>
         </p>

@@ -10,14 +10,20 @@ const reference = JSON.parse(readFileSync(new URL('./fixtures/spa-parity.json', 
 // The production SPA (e2e/fixtures/legacy-prod) is an independent second copy of the old site.
 const LEGACY = fileURLToPath(new URL('../e2e/fixtures/legacy-prod/', import.meta.url))
 
-// The archived build predates the new titles and description of the time page and the 2027 keyword on /pensionsalder,
-// so the originals are restored here.
+// The archived build predates the new titles and descriptions of the time page and the Denmark page and the 2027
+// keyword on /pensionsalder, so the originals are restored here.
 const legacyReference = structuredClone(reference)
 const timePage = legacyReference.routes['/hvor-lang-tid-har-jeg-tilbage']
 timePage.meta.description = 'Hvor mange år har du statistisk tilbage? Se restlevetiden for din alder og dit køn i Danmarks Statistiks tavler.'
 timePage.jsonLd[0].description = timePage.meta.description
 timePage.title = ['Hvor mange år har jeg tilbage? Beregn din restlevetid']
 for (const key of ['og:title', 'og:image:alt', 'twitter:title']) timePage.meta[key] = 'Hvor mange år har jeg tilbage?'
+const denmarkPage = legacyReference.routes['/levetid-beregner-danmark']
+denmarkPage.title = ['Levealder i Danmark: tal for mænd og kvinder']
+denmarkPage.meta.description = 'Gennemsnitlig levealder i Danmark for mænd og kvinder fra Danmarks Statistik, plus middellevetid sammenlignet med nabolande.'
+denmarkPage.jsonLd[0].description = denmarkPage.meta.description
+for (const key of ['og:title', 'og:image:alt', 'twitter:title']) denmarkPage.meta[key] = 'Levealder i Danmark: aktuelle tal fra Danmarks Statistik'
+for (const key of ['og:description', 'twitter:description']) denmarkPage.meta[key] = 'Gennemsnitlig levealder for danske mænd og kvinder og sammenligning med Sverige, Norge og Finland.'
 const pensionPage = legacyReference.routes['/pensionsalder']
 pensionPage.meta.keywords = pensionPage.meta.keywords.replace('pensionsalder 2027', 'pensionsalder 2026')
 

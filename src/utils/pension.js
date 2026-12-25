@@ -113,7 +113,8 @@ export function pensionCohort({ birthYear = null, birthMonth = null, age, now = 
     else {
       const lo = Math.min(...efterNumbers);
       const hi = Math.max(...efterNumbers);
-      efterloen = efterNumbers.length < efter.length ? `${fmtAge(lo)} eller ikke fastsat` : fmtRange(lo, hi);
+      const label = lo === hi ? `${fmtAge(lo)} år` : fmtRange(lo, hi);
+      efterloen = efterNumbers.length < efter.length ? `${label} eller ikke fastsat` : label;
     }
   }
 

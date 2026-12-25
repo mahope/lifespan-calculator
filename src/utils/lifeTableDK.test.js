@@ -48,6 +48,19 @@ describe('jointLifeStats', () => {
     expect(jointLifeStats(100, 'male', 100, 'female').expectedTogether).toBe(0);
   });
 
+  // #91: past age 100 the survivors table is flat, so later horizons all got the same percentage.
+  it.each([
+    [99.5, 99.5, [], [10, 20, 30]],
+    [40.5, 99.5, [], [10, 20, 30]],
+    [85.5, 85.5, [10], [20, 30]],
+    [70, 40, [10, 20, 30], []],
+    [70.5, 40, [10, 20], [30]],
+  ])('only gives horizons the table reaches (%f and %f)', (a1, a2, shown, beyond) => {
+    const s = jointLifeStats(a1, 'male', a2, 'female');
+    expect(s.at.map((r) => r.years)).toEqual(shown);
+    expect(s.beyondTable).toEqual(beyond);
+  });
+
   it('integrates the final partial year to the table end (mid-year ages)', () => {
     const t = jointLifeStats(99.5, 'male', 99.5, 'female').expectedTogether;
     expect(t).toBeGreaterThan(0);

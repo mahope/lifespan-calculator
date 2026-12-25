@@ -1,9 +1,11 @@
 import React from 'react';
 import SectionHeader from './SectionHeader';
 import { pensionCohort } from '../utils/pension';
+import { formatYears } from '../utils/lifespanMath';
 
 // "Pension & arbejdsår" — from the user's cohort + estimate: statutory pension
-// age, working years left, and expected years in retirement, with a life-phase bar.
+// age, working years left, and expected years in retirement (once retired: the
+// years left today, as in the headline), with a life-phase bar.
 const Pension = ({ resultData }) => {
   if (!resultData) return null;
 
@@ -52,8 +54,12 @@ const Pension = ({ resultData }) => {
             <dd className="fig text-3xl font-semibold text-primary sm:text-4xl">{workingYearsLeft}</dd>
           </div>
           <div className="flex flex-col-reverse justify-end">
-            <dt className="mt-1 text-sm text-muted-foreground wrap-anywhere">Forventede pensionsår</dt>
-            <dd className="fig text-3xl font-semibold sm:text-4xl">{retirementYears}</dd>
+            <dt className="mt-1 text-sm text-muted-foreground wrap-anywhere">
+              {retired ? 'Forventede år tilbage i dag' : 'Forventede pensionsår'}
+            </dt>
+            <dd className="fig text-3xl font-semibold sm:text-4xl">
+              {retired ? formatYears(Number(resultData.remainingYears)) : retirementYears}
+            </dd>
           </div>
         </dl>
 

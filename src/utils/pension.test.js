@@ -141,8 +141,12 @@ describe('pensionCohort', () => {
 
   describe('efterløn label', () => {
     it('is exact with a known birth month', () => {
-      expect(pensionCohort({ birthYear: 1960, birthMonth: 3, age: 66, now: NOW }).efterloen).toBe('64');
-      expect(pensionCohort({ birthYear: 1959, birthMonth: 3, age: 67, now: NOW }).efterloen).toBe('63½');
+      expect(pensionCohort({ birthYear: 1960, birthMonth: 3, age: 66, now: NOW }).efterloen).toBe('64 år');
+      expect(pensionCohort({ birthYear: 1959, birthMonth: 3, age: 67, now: NOW }).efterloen).toBe('63½ år');
+    });
+    it('keeps the unit when the later birth year is not fixed yet', () => {
+      // age 55: born 1970/1971 -> 66 and not fixed
+      expect(pensionCohort({ age: 55, now: NOW }).efterloen).toBe('66 år eller ikke fastsat');
     });
     it('says not fixed for 1971 and later, and is hidden before 1956 H2', () => {
       expect(pensionCohort({ birthYear: 1985, birthMonth: 6, age: 41, now: NOW }).efterloen).toBe('ikke fastsat');

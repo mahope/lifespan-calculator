@@ -1,5 +1,31 @@
 import { describe, it, expect } from 'vitest';
-import { estimateCover } from './insurance';
+import { coverStatus, estimateCover } from './insurance';
+
+describe('coverStatus (#91)', () => {
+  it('is "need" when there is a rounded amount to show, from 50,000 kr', () => {
+    expect(coverStatus(500000, 10)).toBe('need');
+    expect(coverStatus(50000, 1)).toBe('need');
+    expect(estimateCover(50000, 1)).toBe(100000);
+  });
+
+  it('is "small" when the need only rounds down to 0', () => {
+    expect(coverStatus(49999, 1)).toBe('small');
+    expect(estimateCover(49999, 1)).toBe(0);
+    expect(coverStatus(500000, 10, { existingCover: 4970000 })).toBe('small');
+    expect(coverStatus(500000, 10, { sharePct: 0 })).toBe('small');
+  });
+
+  it('is "covered" only when existing cover meets the whole need', () => {
+    expect(coverStatus(500000, 10, { existingCover: 5000000 })).toBe('covered');
+    expect(coverStatus(500000, 10, { existingCover: 9000000 })).toBe('covered');
+  });
+
+  it('is null when there is nothing to estimate', () => {
+    expect(coverStatus(NaN, 10)).toBeNull();
+    expect(coverStatus(500000, 0)).toBeNull();
+    expect(coverStatus(1e308, 10)).toBeNull();
+  });
+});
 
 describe('estimateCover', () => {
   it('is income × years rounded to the nearest 100,000', () => {

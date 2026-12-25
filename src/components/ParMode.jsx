@@ -20,6 +20,8 @@ const ParMode = ({ resultData }) => {
   // calculated as mid-year, like the main input.
   const valid = Number.isFinite(pAge) && pAge >= 0 && pAge <= 99;
   const stats = valid ? jointLifeStats(age, gender, pAge + 0.5, partnerGender) : null;
+  // From age 99 less than one table year is left, too little for a figure in years.
+  const tooOld = stats !== null && stats.horizon <= 1;
   const pct = (x) => `${Math.round(x * 100)}%`;
 
   return (
@@ -69,32 +71,43 @@ const ParMode = ({ resultData }) => {
 
         {stats && (
           <div className="space-y-4">
-            <div className="border-l-2 border-primary pl-4">
-              <div className="text-[0.9375rem] text-muted-foreground">Forventede år sammen (begge i live)</div>
-              <div className="fig text-5xl font-semibold text-primary">
-                {formatYears(stats.expectedTogether)}
+            {!tooOld && (
+              <div className="border-l-2 border-primary pl-4">
+                <div className="text-[0.9375rem] text-muted-foreground">Forventede år sammen (begge i live)</div>
+                <div className="fig text-5xl font-semibold text-primary">
+                  {formatYears(stats.expectedTogether)}
+                </div>
               </div>
-            </div>
-            <div className="overflow-x-auto">
-              <table className="w-full max-w-md text-[0.9375rem]">
-                <thead>
-                  <tr className="border-b text-muted-foreground">
-                    <th className="py-2 text-left font-medium">Om</th>
-                    <th className="py-2 text-right font-medium">Begge i live</th>
-                    <th className="py-2 text-right font-medium">Mindst én</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {stats.at.map((r) => (
-                    <tr key={r.years} className="border-b last:border-0">
-                      <td className="py-2">{r.years} år</td>
-                      <td className="fig py-2 text-right text-lg font-semibold">{pct(r.both)}</td>
-                      <td className="fig py-2 text-right text-lg">{pct(r.either)}</td>
+            )}
+            {stats.at.length > 0 && (
+              <div className="overflow-x-auto">
+                <table className="w-full max-w-md text-[0.9375rem]">
+                  <thead>
+                    <tr className="border-b text-muted-foreground">
+                      <th className="py-2 text-left font-medium">Om</th>
+                      <th className="py-2 text-right font-medium">Begge i live</th>
+                      <th className="py-2 text-right font-medium">Mindst én</th>
                     </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
+                  </thead>
+                  <tbody>
+                    {stats.at.map((r) => (
+                      <tr key={r.years} className="border-b last:border-0">
+                        <td className="py-2">{r.years} år</td>
+                        <td className="fig py-2 text-right text-lg font-semibold">{pct(r.both)}</td>
+                        <td className="fig py-2 text-right text-lg">{pct(r.either)}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            )}
+            {stats.beyondTable.length > 0 && (
+              <p className="max-w-prose text-[0.9375rem]" data-testid="par-table-end-note">
+                {tooOld
+                  ? 'Dødelighedstavlen slutter ved 100 år, så den kan ikke vise jeres forventede år sammen eller chancen om 10, 20 og 30 år.'
+                  : `Dødelighedstavlen slutter ved 100 år, så den kan ikke vise chancen om ${new Intl.ListFormat('da').format(stats.beyondTable.map(String))} år.`}
+              </p>
+            )}
           </div>
         )}
 

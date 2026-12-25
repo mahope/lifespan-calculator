@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { estimateCover } from '../utils/insurance';
+import { coverStatus, estimateCover } from '../utils/insurance';
 import { track } from '../utils/analytics';
 
 const AFFILIATE_URL =
@@ -42,7 +42,7 @@ const Forsikringsbehov = ({ resultData }) => {
   const sharePct = share === '' ? 100 : parseFloat(share);
   const existingCover = existing === '' ? 0 : parseFloat(existing);
   const cover = estimateCover(inc, yr, { sharePct, existingCover });
-  const hasEstimate = inc > 0 && yr > 0;
+  const status = coverStatus(inc, yr, { sharePct, existingCover });
   const fmt = (n) => n.toLocaleString('da-DK');
 
   return (
@@ -123,11 +123,13 @@ const Forsikringsbehov = ({ resultData }) => {
           </div>
         </div>
 
-        {hasEstimate && (
+        {status && (
           <div className="border-l-2 border-primary pl-4">
             <div className="text-[0.9375rem] text-muted-foreground">Vejledende dækningsbehov</div>
             <div className="fig text-4xl font-semibold text-primary">
-              {cover > 0 ? `~${fmt(cover)} kr` : 'Dækningen ser rigelig ud'}
+              {status === 'need' && `~${fmt(cover)} kr`}
+              {status === 'small' && 'Under 50.000 kr'}
+              {status === 'covered' && 'Dækningen ser rigelig ud'}
             </div>
             <div className="mt-1 text-sm text-muted-foreground">
               Den afdødes indkomst i forsørgelsesperioden minus eksisterende dækning, uden
@@ -143,7 +145,7 @@ const Forsikringsbehov = ({ resultData }) => {
           className="btn btn-primary w-full sm:w-auto"
           onClick={() => track('Affiliate Click', AFFILIATE_PROPS)}
         >
-          Sammenlign livsforsikringer{hasEstimate && cover > 0 ? ` (overslag på dækningsbehov: ~${fmt(cover)} kr)` : ''}
+          Sammenlign livsforsikringer{status === 'need' ? ` (overslag på dækningsbehov: ~${fmt(cover)} kr)` : ''}
         </a>
         <p className="text-sm text-muted-foreground">
           Annonce fra Findforsikring.dk. Overslaget er vejledende og ikke rådgivning.

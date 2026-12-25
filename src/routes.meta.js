@@ -60,7 +60,7 @@ export const ROUTE_META = {
     description:
       'Se din folkepensionsalder, den dato du når den, og hvor mange år du i gennemsnit kan forvente som pensionist. Gratis, uden login.',
     keywords:
-      'hvornår kan jeg gå på pension, pensionsalder beregner, folkepensionsalder, pensionsalder 2026',
+      'hvornår kan jeg gå på pension, pensionsalder beregner, folkepensionsalder, pensionsalder 2027',
     breadcrumbs: [HOME, { name: 'Pensionsalder', url: '/pensionsalder' }],
     noindex: false,
   },

@@ -197,28 +197,28 @@
     },
     "/levetid-beregner-danmark": {
       "title": [
-        "Levealder i Danmark: tal for mænd og kvinder"
+        "Gennemsnitlig levealder i Danmark for mænd og kvinder"
       ],
       "meta": {
         "author": "Mads Holst Jensen",
-        "description": "Gennemsnitlig levealder i Danmark for mænd og kvinder fra Danmarks Statistik, plus middellevetid sammenlignet med nabolande.",
+        "description": "Se den gennemsnitlige levealder i Danmark for mænd og kvinder ifølge Danmarks Statistik, og forstå forskellen på middellevetid og restlevetid.",
         "keywords": "levealder danmark, gennemsnitlig levealder, middellevetid danmark, levetid danmark, danmarks statistik levealder",
         "language": "Danish",
-        "og:description": "Gennemsnitlig levealder for danske mænd og kvinder og sammenligning med Sverige, Norge og Finland.",
+        "og:description": "Dansk middellevetid ved fødslen og restlevetid efter alder og køn, baseret på tal fra Danmarks Statistik.",
         "og:image": "https://levetidsberegner.dk/og-image.png",
-        "og:image:alt": "Levealder i Danmark: aktuelle tal fra Danmarks Statistik",
+        "og:image:alt": "Gennemsnitlig levealder i Danmark for mænd og kvinder",
         "og:image:height": "630",
         "og:image:width": "1200",
         "og:locale": "da_DK",
         "og:site_name": "Levetidsberegner",
-        "og:title": "Levealder i Danmark: aktuelle tal fra Danmarks Statistik",
+        "og:title": "Gennemsnitlig levealder i Danmark for mænd og kvinder",
         "og:type": "website",
         "og:url": "https://levetidsberegner.dk/levetid-beregner-danmark",
         "robots": "index, follow",
         "twitter:card": "summary_large_image",
-        "twitter:description": "Gennemsnitlig levealder for danske mænd og kvinder og sammenligning med Sverige, Norge og Finland.",
+        "twitter:description": "Dansk middellevetid ved fødslen og restlevetid efter alder og køn, baseret på tal fra Danmarks Statistik.",
         "twitter:image": "https://levetidsberegner.dk/og-image.png",
-        "twitter:title": "Levealder i Danmark: aktuelle tal fra Danmarks Statistik"
+        "twitter:title": "Gennemsnitlig levealder i Danmark for mænd og kvinder"
       },
       "canonical": [
         "https://levetidsberegner.dk/levetid-beregner-danmark"
@@ -229,7 +229,7 @@
           "@type": "WebApplication",
           "name": "Levetidsberegner",
           "url": "https://levetidsberegner.dk/levetid-beregner-danmark",
-          "description": "Gennemsnitlig levealder i Danmark for mænd og kvinder fra Danmarks Statistik, plus middellevetid sammenlignet med nabolande.",
+          "description": "Se den gennemsnitlige levealder i Danmark for mænd og kvinder ifølge Danmarks Statistik, og forstå forskellen på middellevetid og restlevetid.",
           "applicationCategory": "UtilitiesApplication",
           "operatingSystem": "Any",
           "offers": {
@@ -338,7 +338,7 @@
       "meta": {
         "author": "Mads Holst Jensen",
         "description": "Se din folkepensionsalder, den dato du når den, og hvor mange år du i gennemsnit kan forvente som pensionist. Gratis, uden login.",
-        "keywords": "hvornår kan jeg gå på pension, pensionsalder beregner, folkepensionsalder, pensionsalder 2026",
+        "keywords": "hvornår kan jeg gå på pension, pensionsalder beregner, folkepensionsalder, pensionsalder 2027",
         "language": "Danish",
         "og:description": "Se din folkepensionsalder, den dato du når den, og hvor mange år du i gennemsnit kan forvente som pensionist. Gratis, uden login.",
         "og:image": "https://levetidsberegner.dk/og-image.png",

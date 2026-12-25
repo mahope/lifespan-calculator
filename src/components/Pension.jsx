@@ -87,7 +87,7 @@ const Pension = ({ resultData }) => {
         )}
 
         <p>
-          <a href="/pensionsalder" className="link font-medium">Se alle pensionsaldre og din pensionsdato</a>
+          <a href="/pensionsalder" className="link link-alone font-medium">Se alle pensionsaldre og din pensionsdato</a>
         </p>
 
         <p className="max-w-prose text-sm text-muted-foreground">

@@ -484,6 +484,11 @@
   .link:hover {
     text-decoration-thickness: 2px;
   }
+  /* A link alone on its line or in its cell: at least 24px to hit. Padding on an inline box moves nothing. */
+  .link-alone,
+  :is(th, td) > .link {
+    padding-block: 0.25rem;
+  }
 
   /* Better focus visibility for keyboard navigation */
   *:focus-visible {

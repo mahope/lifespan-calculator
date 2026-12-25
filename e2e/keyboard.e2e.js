@@ -92,6 +92,46 @@ test('share dialog: focus moves in, Tab wraps both ways, Escape closes and focus
   await expect(opener).toBeFocused();
 });
 
+test('share dialog: downloading the image with the keyboard keeps focus on the button', async ({ session: { page, rec } }) => {
+  const { dialog } = await openShareDialog(page);
+  // Hold the image library, so the busy state lasts until it is released.
+  let release;
+  const held = new Promise((resolve) => (release = resolve));
+  await page.route('**/_astro/*.js', async (route) => {
+    await held;
+    await route.continue();
+  });
+
+  await page.keyboard.press('Shift+Tab');
+  await expect(dialog.getByRole('button', { name: 'Download billede' })).toBeFocused();
+  await page.keyboard.press('Enter');
+  const busy = dialog.getByRole('button', { name: 'Genererer...' });
+  await expect(busy).toBeFocused();
+  await expect(busy).toHaveAttribute('aria-disabled', 'true');
+  // A second Enter while busy starts nothing, and Tab still wraps inside the dialog.
+  await page.keyboard.press('Enter');
+  await page.keyboard.press('Tab');
+  await expect(dialog.getByRole('button', { name: 'Luk' })).toBeFocused();
+  await page.keyboard.press('Shift+Tab');
+  await expect(busy).toBeFocused();
+
+  release();
+  await expect(dialog.getByRole('button', { name: 'Download billede' })).toBeFocused();
+  // One event per finished image; the wait gives a wrongly started second one time to show up.
+  await page.waitForTimeout(500);
+  expect(rec.events.filter((e) => e.n === 'Share')).toHaveLength(1);
+});
+
+test('share dialog: a drag that starts inside and ends outside does not close it', async ({ session: { page } }) => {
+  const { dialog } = await openShareDialog(page);
+  const box = await dialog.getByText('Mine levetidsresultater').boundingBox();
+  await page.mouse.move(box.x + 5, box.y + 5);
+  await page.mouse.down();
+  await page.mouse.move(5, 5, { steps: 5 });
+  await page.mouse.up();
+  await expect(dialog).toBeVisible();
+});
+
 test('share dialog: a click outside closes it, a click inside does not', async ({ session: { page } }) => {
   const { dialog } = await openShareDialog(page);
   await dialog.getByText('Mine levetidsresultater').click();

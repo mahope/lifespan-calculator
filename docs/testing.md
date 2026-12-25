@@ -52,7 +52,8 @@ codes, redirects and headers are exactly production's. This needs Docker. The po
   table cell must also be at least 24 px high (class `link-alone` in `src/index.css`), which axe does not check. axe cannot judge
   the text in the survival curve's SVG.
 - `keyboard.e2e.js`: the form with the keyboard only (Tab order, Enter submits, focus lands on the result heading) and the
-  share dialog (focus moves in, Tab wraps both ways, Escape, the close button and a click outside close it, focus returns).
+  share dialog (focus moves in, Tab wraps both ways, Escape, the close button and a click outside close it,
+  a drag from inside to outside does not, focus returns, and it stays on the download button while the image is made).
 - `static-contract.e2e.js`: `/robots.txt`, `/sitemap.xml`, `/privatlivspolitik`, a 404 for `/xyz` and 200 for
   `/api/health`. Every URL of the SPA (`scripts/fixtures/spa-parity.json`) answers 200 at the same address with its
   own canonical and its H1 and body text in the raw HTML; the sitemap lists the same URLs; `/x/`, `/x.html`,

@@ -14,6 +14,7 @@ const ShareModal = ({ isOpen, onClose, resultData, lifestyleFactors, isAdvanced 
   const [includeLifestyle, setIncludeLifestyle] = useState(false);
   const shareCardRef = useRef(null);
   const dialogRef = useRef(null);
+  const pressedBackdrop = useRef(false);
   const titleId = useId();
   const visible = Boolean(isOpen && resultData);
 
@@ -36,7 +37,7 @@ const ShareModal = ({ isOpen, onClose, resultData, lifestyleFactors, isAdvanced 
   // Without this, Tab after the last control goes to the browser's own toolbar before it comes back.
   const wrapTab = (e) => {
     if (e.key !== 'Tab') return;
-    const controls = e.currentTarget.querySelectorAll('button:not(:disabled), input');
+    const controls = e.currentTarget.querySelectorAll('button, input');
     const first = controls[0];
     const last = controls[controls.length - 1];
     if (document.activeElement !== (e.shiftKey ? first : last)) return;
@@ -155,7 +156,7 @@ Beregn din egen: ${shareUrl}`;
 
   // Download the actual preview card as a PNG (so download == preview).
   const downloadImage = async () => {
-    if (!shareCardRef.current) return;
+    if (isGenerating || !shareCardRef.current) return;
     setIsGenerating(true);
     setDownloadError(false);
 
@@ -186,8 +187,10 @@ Beregn din egen: ${shareUrl}`;
       className="m-auto max-h-[90vh] w-[calc(100%-2rem)] max-w-lg overflow-y-auto rounded-md border bg-card text-foreground shadow-xl backdrop:bg-black/50"
       onClose={onClose}
       onKeyDown={wrapTab}
-      // A click on the backdrop has the dialog itself as its target.
-      onClick={(e) => e.target === e.currentTarget && close()}
+      // A click on the backdrop has the dialog itself as its target. So has a drag from inside to outside
+      // (selecting text), so the press must have started on the backdrop too.
+      onPointerDown={(e) => (pressedBackdrop.current = e.target === e.currentTarget)}
+      onClick={(e) => e.target === e.currentTarget && pressedBackdrop.current && close()}
     >
       {/* Header */}
       <div className="border-b px-6 py-4 flex items-center justify-between sticky top-0 bg-card z-10">
@@ -318,7 +321,8 @@ Beregn din egen: ${shareUrl}`;
           <h3 className="font-sans text-sm font-medium text-muted-foreground">Gem som billede</h3>
           <button
             onClick={downloadImage}
-            disabled={isGenerating}
+            // Not `disabled`: that would drop the keyboard focus out of the dialog.
+            aria-disabled={isGenerating}
             className="btn btn-secondary w-full flex items-center justify-center gap-2"
           >
             {isGenerating ? (

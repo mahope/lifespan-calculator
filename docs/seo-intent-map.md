@@ -34,6 +34,9 @@ and the hub links to it.
 Internal links: every landing page links to `/` with descriptive anchor text, and the calculator's
 footer links back to each landing page with an anchor matching that page's primary query.
 
+The Denmark page links to the national restlevetid table, age and sex examples for ages 29, 30, 47 and 48,
+and the municipality overview.
+
 Sources named on the pages match the engine: Danmarks Statistik for the Danish figures, Eurostat and
 Verdensbanken only for the country comparison. No claim depends on location or WHO data.
 

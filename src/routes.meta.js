@@ -38,11 +38,11 @@ export const ROUTE_META = {
     noindex: false,
   },
   '/levetid-beregner-danmark': {
-    title: 'Levealder i Danmark: tal for mænd og kvinder',
-    description: 'Gennemsnitlig levealder i Danmark for mænd og kvinder fra Danmarks Statistik, plus middellevetid sammenlignet med nabolande.',
+    title: 'Gennemsnitlig levealder i Danmark for mænd og kvinder',
+    description: 'Se den gennemsnitlige levealder i Danmark for mænd og kvinder ifølge Danmarks Statistik, og forstå forskellen på middellevetid og restlevetid.',
     keywords: 'levealder danmark, gennemsnitlig levealder, middellevetid danmark, levetid danmark, danmarks statistik levealder',
-    ogTitle: 'Levealder i Danmark: aktuelle tal fra Danmarks Statistik',
-    ogDescription: 'Gennemsnitlig levealder for danske mænd og kvinder og sammenligning med Sverige, Norge og Finland.',
+    ogTitle: 'Gennemsnitlig levealder i Danmark for mænd og kvinder',
+    ogDescription: 'Dansk middellevetid ved fødslen og restlevetid efter alder og køn, baseret på tal fra Danmarks Statistik.',
     breadcrumbs: [HOME, { name: 'Levetidsberegner Danmark', url: '/levetid-beregner-danmark' }],
     noindex: false,
   },
@@ -60,7 +60,7 @@ export const ROUTE_META = {
     description:
       'Se din folkepensionsalder, den dato du når den, og hvor mange år du i gennemsnit kan forvente som pensionist. Gratis, uden login.',
     keywords:
-      'hvornår kan jeg gå på pension, pensionsalder beregner, folkepensionsalder, pensionsalder 2026',
+      'hvornår kan jeg gå på pension, pensionsalder beregner, folkepensionsalder, pensionsalder 2027',
     breadcrumbs: [HOME, { name: 'Pensionsalder', url: '/pensionsalder' }],
     noindex: false,
   },

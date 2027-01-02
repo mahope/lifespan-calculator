@@ -45,6 +45,12 @@ describe('nginx.conf', () => {
     expect(nginx.match(/^\s*add_header /gm)).toHaveLength(8);
   });
 
+  it('writes no visitor addresses to a log: share links carry the answers in the query string', () => {
+    expect(nginx).toMatch(/^\taccess_log off;$/m);
+    expect(nginx).toMatch(/^\terror_log \/dev\/stderr crit;$/m);
+    expect(nginx.match(/access_log|error_log/g)).toHaveLength(2);
+  });
+
   it('has no SPA fallback: unknown paths get 404.html with status 404', () => {
     expect(nginx).toContain('error_page 404 /404.html;');
     for (const line of nginx.match(/try_files [^\n]*/g)) expect(line).toMatch(/ =404;$/);

@@ -132,6 +132,7 @@ Se `docs/testing.md` for detaljer.
 - **CSP (kun rapportering)**: `Content-Security-Policy-Report-Only` på alle svar. Den blokerer intet og sender
   ingen rapporter; overtrædelser ses i browserkonsollen. En ny ekstern vært skal tilføjes i `nginx.conf`.
   HSTS kommer fra Cloudflare, så `nginx.conf` sætter den ikke.
+- **Ingen adgangslog**: delelinks har svarene i adressen, så nginx må ikke skrive adresser ned.
 - **Komprimering**: gzip, også bag Traefik og Cloudflare.
 
 **Health-endpoint til Kuma og Dokploy**: `GET /api/health` svarer `200` med `ok` (`text/plain`). Filen er

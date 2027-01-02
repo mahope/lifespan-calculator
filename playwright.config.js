@@ -6,10 +6,10 @@ const PORT = Number(process.env.E2E_PORT);
 // Umami's data-domains only tracks the production hostname, so the site is opened under that name, which Chrome maps to 127.0.0.1 (nothing leaves the machine).
 const SITE_HOST = 'levetidsberegner.dk';
 // Same image tag as the Dockerfile; src/serveConfig.test.js keeps them in sync.
-const CADDY_IMAGE = 'caddy:2.11.7-alpine';
+const NGINX_IMAGE = 'nginx:1.31.11-alpine';
 
 // The suite runs against the built site (`npm run build` first), served the way production serves it: the
-// production Caddyfile in the Caddy image, with dist/ mounted read-only. So unknown paths are a real 404 and
+// production nginx.conf in the nginx image, with dist/ mounted read-only. So unknown paths are a real 404 and
 // every header comes from the real config. Needs Docker. `astro preview` would hide all of that.
 export default defineConfig({
   testDir: 'e2e',
@@ -41,7 +41,7 @@ export default defineConfig({
     // --rm and the forwarded SIGTERM remove the container when the run ends.
     command:
       `docker run --rm --name levetid-e2e-${PORT} -p 127.0.0.1:${PORT}:3000 ` +
-      `-v "${process.cwd()}/dist:/srv:ro" -v "${process.cwd()}/Caddyfile:/etc/caddy/Caddyfile:ro" ${CADDY_IMAGE}`,
+      `-v "${process.cwd()}/dist:/usr/share/nginx/html:ro" -v "${process.cwd()}/nginx.conf:/etc/nginx/conf.d/default.conf:ro" ${NGINX_IMAGE}`,
     url: `http://127.0.0.1:${PORT}/api/health`,
     reuseExistingServer: false,
     timeout: 120_000,

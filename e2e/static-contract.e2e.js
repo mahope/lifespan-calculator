@@ -4,7 +4,7 @@ import { test, expect, ADSENSE_HOST, ADSENSE_SRC } from './fixtures.js';
 // The SPA's sitemap and routes (master ddb8c1c), see scripts/check-parity.mjs.
 const SPA = JSON.parse(readFileSync(new URL('../scripts/fixtures/spa-parity.json', import.meta.url), 'utf8'));
 
-// Needs the production serving layer (Caddy with the Caddyfile). If /sitemap.xml fell back to a page, the
+// Needs the production serving layer (nginx with nginx.conf). If /sitemap.xml fell back to a page, the
 // tests below fail: that is exactly the regression this file exists to catch.
 // Node-side requests do not use the browser's host mapping, so talk to the server directly.
 test.use({ baseURL: `http://127.0.0.1:${process.env.E2E_PORT}` });

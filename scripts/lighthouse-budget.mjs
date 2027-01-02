@@ -2,7 +2,7 @@
 //
 //   npm run build && node scripts/lighthouse-budget.mjs
 //
-// Serves dist/ the way production does (the Caddyfile in the Caddy image, compression on), runs Lighthouse
+// Serves dist/ the way production does (nginx.conf in the nginx image, compression on), runs Lighthouse
 // with the mobile preset and DevTools throttling (the same slow 4G and 4x CPU profile, applied to the real page
 // load), and fails when
 //   - `/` has a median LCP over 1.5 s or CLS over 0.1 (3 runs), or
@@ -23,7 +23,7 @@ import process from 'node:process'
 import { CONTENT_PAGES } from './check-js-budget.mjs'
 
 const LIGHTHOUSE = 'lighthouse@13.5.0'
-const CADDY_IMAGE = 'caddy:2.11.7-alpine'
+const NGINX_IMAGE = 'nginx:1.31.11-alpine'
 const RUNS = 3
 export const BUDGET = { lcpMs: 1500, cls: 0.1, contentPageScriptBytes: 0 }
 const PORT = 20000 + Math.floor(Math.random() * 20000)
@@ -79,7 +79,7 @@ function lighthouse(url, out) {
 
 const docker = spawn(
   'docker',
-  ['run', '--rm', '--name', NAME, '-p', `127.0.0.1:${PORT}:3000`, '-v', `${path.resolve('dist')}:/srv:ro`, '-v', `${path.resolve('Caddyfile')}:/etc/caddy/Caddyfile:ro`, CADDY_IMAGE],
+  ['run', '--rm', '--name', NAME, '-p', `127.0.0.1:${PORT}:3000`, '-v', `${path.resolve('dist')}:/usr/share/nginx/html:ro`, '-v', `${path.resolve('nginx.conf')}:/etc/nginx/conf.d/default.conf:ro`, NGINX_IMAGE],
   { stdio: 'ignore' },
 )
 const tmp = mkdtempSync(path.join(tmpdir(), 'lh-budget-'))

@@ -1,4 +1,4 @@
-// Response headers from the Caddyfile, and a check in a real browser that the report-only CSP does not
+// Response headers from nginx.conf, and a check in a real browser that the report-only CSP does not
 // report anything the site itself does. Third parties are stubbed by the fixture, so this cannot tell what
 // live AdSense loads after its first script.
 import { test, expect, submitCalculator } from './fixtures.js';

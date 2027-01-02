@@ -1,5 +1,5 @@
 // A small static server whose root can be swapped while it runs, to simulate a deploy under an open
-// browser (e2e/sw-migration.e2e.js). Clean URLs like the production Caddyfile: /x is served from
+// browser (e2e/sw-migration.e2e.js). Clean URLs like the production nginx.conf: /x is served from
 // x/index.html or x.html, unknown paths get 404.html with status 404, everything is Cache-Control no-cache.
 import { createServer } from 'node:http'
 import { readFile, stat } from 'node:fs/promises'

@@ -84,8 +84,8 @@ Ukendte lande bruger verdensgennemsnittet.
 ```
 lifespan-calculator/
 ├── astro.config.mjs        # Astro: statisk output, React-øer, Tailwind via PostCSS
-├── Caddyfile               # Produktionsserveren (headers, rene URL'er, 404)
-├── Dockerfile              # Build (Node 22) + Caddy
+├── nginx.conf              # Produktionsserveren (headers, rene URL'er, 404)
+├── Dockerfile              # Build (Node 22) + nginx
 ├── src/
 │   ├── pages/              # Én .astro-fil pr. URL (+ 404.astro)
 │   ├── layouts/Base.astro  # <html>, <head> og inline-scripts
@@ -97,7 +97,7 @@ lifespan-calculator/
 │   └── utils/, hooks/, data/
 ├── public/                 # Kopieres uændret (ikoner, fonte, robots.txt, sitemap.xml, api/health)
 ├── scripts/                # Sitemap, service worker, paritets- og JS-budget-tjek, Lighthouse, datascripts
-└── e2e/                    # Playwright mod Caddy-imaget
+└── e2e/                    # Playwright mod nginx-imaget
 ```
 
 ## 🔧 Installation og setup
@@ -108,18 +108,18 @@ Kræver Node.js 22.23.4 eller nyere (Astro 7) og Docker til e2e-testene og perfo
 npm ci
 npm run dev        # Astro dev-server, http://localhost:4321
 npm run build      # dist/ + service worker + paritetstjek mod SPA'en + JS-budget
-npm run preview    # astro preview af dist/ (uden Caddyfile'ens headers)
+npm run preview    # astro preview af dist/ (uden nginx.conf's headers)
 npm test           # vitest
-npm run test:e2e   # Playwright mod dist/ i Caddy-imaget (kræver Docker)
+npm run test:e2e   # Playwright mod dist/ i nginx-imaget (kræver Docker)
 node scripts/lighthouse-budget.mjs   # mobil-LCP og CLS, 0 KB JS fra eget domæne på indholdssider (kræver Docker og Chrome)
 ```
 
 Se `docs/testing.md` for detaljer.
 
-## 🚢 Drift: Docker og Caddy
+## 🚢 Drift: Docker og nginx
 
 `Dockerfile` bygger sitet med `node:22-alpine` (`npm ci` og `npm run build`) og serverer `dist/` med
-`caddy:2.11.7-alpine` på port 3000 som en bruger uden root-rettigheder. Konfigurationen er `Caddyfile`:
+`nginx:1.31.11-alpine` på port 3000 som en bruger uden root-rettigheder. Konfigurationen er `nginx.conf`:
 
 - **Rene URL'er**: `/x` serveres fra `x/index.html` uden redirect, også for politiksiderne.
   `/x/` giver også siden. `/x.html`, `/x/index.html` og `/index.html` redirecter med 301 til den rene adresse.
@@ -130,13 +130,14 @@ Se `docs/testing.md` for detaljer.
   `X-Frame-Options: SAMEORIGIN` på alle svar. `/embed` må indlejres overalt
   (`Content-Security-Policy: frame-ancestors *`) og har `X-Robots-Tag: noindex`.
 - **CSP (kun rapportering)**: `Content-Security-Policy-Report-Only` på alle svar. Den blokerer intet og sender
-  ingen rapporter; overtrædelser ses i browserkonsollen. En ny ekstern vært skal tilføjes i `Caddyfile`.
-  HSTS kommer fra Cloudflare, så `Caddyfile` sætter den ikke.
-- **Komprimering**: zstd og gzip.
+  ingen rapporter; overtrædelser ses i browserkonsollen. En ny ekstern vært skal tilføjes i `nginx.conf`.
+  HSTS kommer fra Cloudflare, så `nginx.conf` sætter den ikke.
+- **Ingen adgangslog**: delelinks har svarene i adressen, så nginx må ikke skrive adresser ned.
+- **Komprimering**: gzip, også bag Traefik og Cloudflare.
 
 **Health-endpoint til Kuma og Dokploy**: `GET /api/health` svarer `200` med `ok` (`text/plain`). Filen er
 `public/api/health`. Imaget har en `HEALTHCHECK` med `curl -fsS http://127.0.0.1:3000/api/health`, og `curl`
-er installeret, så Dokploys/Swarms healthcheck-kommando virker uændret. Kuma kan overvåge
+følger med imaget, så Dokploys/Swarms healthcheck-kommando virker uændret. Kuma kan overvåge
 `https://levetidsberegner.dk/api/health` (status 200, nøgleord `ok`).
 
 Byg og kør lokalt:
@@ -160,7 +161,7 @@ levetidsberegner.dk. Kildeperioden hentes fra `LIFE_TABLE_META.period`.
 
 - Beregningen og historikken ligger lokalt i browseren. Umami tæller besøg uden cookies.
 - Det fælles Astro-head indlæser AdSense på alle sider, inklusive politiksiderne, med undtagelse af widgetten (`/embed`). Ved åbning af et delingslink fjerner siden beregnerens parametre fra adressen og springer både AdSense og Umami over på den sidevisning. Browserens Navigation Timing API kan stadig vise den oprindelige adresse.
-- `public/ads.txt` autoriserer udgiverkontoen og serveres af Caddy på `/ads.txt`.
+- `public/ads.txt` autoriserer udgiverkontoen og serveres af nginx på `/ads.txt`.
 - Publicér den danske samtykkedialog for EØS, Storbritannien og Schweiz under **Privatliv og meddelelser** i AdSense før deploy. Vælg **Afslå** som synlig mulighed, og angiv `https://levetidsberegner.dk/privatlivspolitik` som link til privatlivspolitikken. Hold automatiske annoncer slået fra, indtil annonceplaceringer er besluttet.
 - Se [privatlivspolitikken](src/pages/privatlivspolitik.astro) og [cookiepolitikken](src/pages/cookiepolitik.astro) for Googles behandling af oplysninger og brug af cookies.
 

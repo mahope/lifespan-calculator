@@ -6,13 +6,13 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 Danish lifespan calculator web application. A static Astro site: every URL is a
 prerendered HTML file, and only the interactive parts hydrate as React islands.
-Styled with Tailwind CSS, served by Caddy in Docker (#88, ported from the Vite SPA).
+Styled with Tailwind CSS, served by nginx in Docker (#88, ported from the Vite SPA).
 
 Tech stack (kept current):
 - Astro 7 (static output, `build.format: 'directory'`, CSS inlined) with `@astrojs/react`
 - React 19 + React DOM 19 for the islands and for rendering the page components to HTML
 - Tailwind CSS 4 (CSS-first config via `@theme` in `src/index.css`, through `@tailwindcss/postcss` in `astro.config.mjs`)
-- Caddy 2 (pinned image tag) as the production server, config in `Caddyfile`
+- nginx (pinned image tag) as the production server, config in `nginx.conf`
 - Node.js >= 22.23.4 (Astro 7; see `engines` in `package.json`)
 
 ## Development Commands
@@ -21,7 +21,7 @@ Tech stack (kept current):
 npm install        # install dependencies
 npm run dev        # Astro dev server (http://localhost:4321)
 npm run build      # dist/ + postbuild: sw.js, SPA parity check, JS budget
-npm run preview    # astro preview of dist/ (without the Caddyfile's headers and 404 handling)
+npm run preview    # astro preview of dist/ (without nginx.conf's headers and 404 handling)
 ```
 
 ### Validation (the gate; CI runs the same steps)
@@ -32,7 +32,7 @@ CI runs the first four in job `build`, the e2e suite in job `e2e` and `node scri
 in job `perf` (see `docs/testing.md`; update snapshots with `npm run test:e2e -- --update-snapshots`).
 `npm run build` also acts as a smoke test - it fails on broken imports/JSX/CSS, on a head or sitemap that differs
 from the SPA (`scripts/check-parity.mjs`) and on script files on a content page (`scripts/check-js-budget.mjs`).
-The e2e suite and the budget run the Caddy image with `dist/` mounted, so they need Docker.
+The e2e suite and the budget run the nginx image with `dist/` mounted, so they need Docker.
 
 ## Architecture
 
@@ -114,18 +114,18 @@ main color scheme uses HSL custom properties (see `:root` / `.dark`).
 
 ## Deployment
 - `Dockerfile` is the only build definition: stage 1 (`node:22-alpine`) runs
-  `npm ci` + `npm run build`; stage 2 (`caddy:<pinned>-alpine`, the same tag as in
-  `playwright.config.js` and `scripts/lighthouse-budget.mjs`, tested) serves `dist/` from `/srv` on
-  port 3000 as the non-root user `web`, with `curl` for the healthcheck (`HEALTHCHECK` on `/api/health`,
-  file `public/api/health`). `Caddyfile`: `/x` is served from `x/index.html` or `x.html` (no SPA fallback;
+  `npm ci` + `npm run build`; stage 2 (`nginx:<pinned>-alpine`, the same tag as in
+  `playwright.config.js` and `scripts/lighthouse-budget.mjs`, tested) serves `dist/` from `/usr/share/nginx/html` on
+  port 3000 as the non-root user `nginx`, with `curl` for the healthcheck (`HEALTHCHECK` on `/api/health`,
+  file `public/api/health`). `nginx.conf`: `/x` is served from `x/index.html` or `x.html` (no SPA fallback;
   unknown paths get `404.html` with status 404 and noindex, a missing `/_astro/*` or `/assets/*` file a
   short `no-store` text 404); `/x.html`, `/x/index.html`, `/index.html` and the policy pages with a slash
-  redirect 301 to the clean URL; `/_astro/*` is immutable, everything else `no-cache` (the `?` default);
+  redirect 301 to the clean URL; `/_astro/*` is immutable, everything else `no-cache`;
   security headers on every response, also errors, including a `Content-Security-Policy-Report-Only` (nothing is
   blocked or reported to a server; a new external host must be added there, tested in `e2e/security-headers.e2e.js`;
-  HSTS comes from Cloudflare, so the Caddyfile sets none). Framing: `X-Frame-Options: SAMEORIGIN` everywhere except
+  HSTS comes from Cloudflare, so nginx.conf sets none). Framing: `X-Frame-Options: SAMEORIGIN` everywhere except
   `/embed`, which sends `Content-Security-Policy: frame-ancestors *` and `X-Robots-Tag: noindex` (tested end
-  to end in `e2e/embed.e2e.js` against the real Caddyfile).
+  to end in `e2e/embed.e2e.js` against the real nginx.conf).
 - Head and SEO: each page's title, description, canonical, Open Graph/Twitter tags and JSON-LD are written
   into its HTML by `layouts/Base.astro` from `src/routes.meta.js` (single source); `astro.config.mjs` fails
   the build on duplicate or too long titles (60) / descriptions (160). `/pensionsalder` adds the FAQPage
@@ -174,4 +174,4 @@ main color scheme uses HSL custom properties (see `:root` / `.dark`).
 - `src/` - pages, layout, islands and the React source (see Architecture above)
 - `src/pages/` includes the standalone policies at `/privatlivspolitik` and `/cookiepolitik`. Link to them with plain `<a href>`.
 - `public/` - static assets copied as-is into the build, including `manifest.webmanifest`, `registerSW.js` (kept for the old SPA HTML), `robots.txt`, `sitemap.xml`, `api/health`
-- `Dockerfile` - production image (build + Caddy), `Caddyfile` - the server config
+- `Dockerfile` - production image (build + nginx), `nginx.conf` - the server config

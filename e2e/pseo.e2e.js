@@ -1,4 +1,4 @@
-// The programmatic pages (/restlevetid/*, /forventet-levealder/*) as the production Caddyfile serves them:
+// The programmatic pages (/restlevetid/*, /forventet-levealder/*) as the production nginx.conf serves them:
 // 200 at the clean URL, own title and self-referencing canonical, the DST figure in the raw HTML, no script
 // file, listed in the sitemap, and unknown slugs get the 404 page.
 import { test, expect } from '@playwright/test';

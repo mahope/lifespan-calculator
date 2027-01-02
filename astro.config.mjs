@@ -16,7 +16,7 @@ if (problems.length) throw new Error(`route meta invalid:\n  ${problems.join('\n
 // https://docs.astro.build/en/reference/configuration-reference/
 export default defineConfig({
   site: SITE_URL,
-  // dist/<route>/index.html, the same files the SPA build wrote, served at /<route> by Caddy.
+  // dist/<route>/index.html, the same files the SPA build wrote, served at /<route> by nginx.
   build: { format: 'directory', assets: '_astro', inlineStylesheets: 'always' },
   trailingSlash: 'ignore',
   // Islands (the calculator, the pension form and the embed widget) are React; everything else ships as HTML.

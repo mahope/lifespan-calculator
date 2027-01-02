@@ -60,7 +60,7 @@ jobs:
       - name: Build
         run: npm run build
 
-      # Serves dist/ with the production Caddyfile in the Caddy image (see playwright.config.js).
+      # Serves dist/ with the production nginx.conf in the nginx image (see playwright.config.js).
       - name: Run e2e tests
         run: npm run test:e2e
 

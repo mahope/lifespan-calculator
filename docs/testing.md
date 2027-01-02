@@ -6,7 +6,7 @@ Four levels, from fast to slow. All of them run on every pull request.
 | --- | --- | --- | --- |
 | Unit (vitest) | `npm test` | yes, job `build` | Calculation, data and helper code in `src/`; `src/copyGuard.test.js` keeps removed unsourced wording and user-input analytics props out of `src/` (including the `.astro` pages and layout) and `public/*.html` |
 | Build checks | `npm run build` (postbuild) | yes, job `build` | Service worker generation, URL/SEO parity with the SPA (`scripts/check-parity.mjs`), JavaScript budget (`scripts/check-js-budget.mjs`) |
-| End to end (Playwright) | `npm run build && npm run test:e2e` | yes, job `e2e` | What a visitor sees and what leaves the browser, served by the production Caddyfile |
+| End to end (Playwright) | `npm run build && npm run test:e2e` | yes, job `e2e` | What a visitor sees and what leaves the browser, served by the production nginx.conf |
 | Performance budget | `node scripts/lighthouse-budget.mjs` | yes, job `perf` | Mobile LCP and CLS on `/`, no script files on content pages |
 
 ## Build checks (postbuild)
@@ -33,8 +33,8 @@ Vitest, files next to the code as `*.test.js`. Pure logic (`src/utils/*`) and a 
 
 ## End to end tests (`e2e/`)
 
-`@playwright/test` (pinned) drives the built site in Chromium. `playwright.config.js` starts the Caddy image the
-Dockerfile uses (`caddy:2.11.7-alpine`) with `dist/` and the production `Caddyfile` mounted read-only, so status
+`@playwright/test` (pinned) drives the built site in Chromium. `playwright.config.js` starts the nginx image the
+Dockerfile uses (`nginx:1.31.11-alpine`) with `dist/` and the production `nginx.conf` mounted read-only, so status
 codes, redirects and headers are exactly production's. This needs Docker. The port is random per run (set
 `E2E_PORT` to choose one) and the container is removed when the run ends. Run `npm run build` first.
 
@@ -61,7 +61,9 @@ codes, redirects and headers are exactly production's. This needs Docker. The po
   own canonical and its H1 and body text in the raw HTML; the sitemap lists the same URLs; `/x/`, `/x.html`,
   `/x/index.html` and `/index.html` still land on the page; hashed files are immutable and a missing one is a
   short uncached 404.
-- `pseo.e2e.js`: the hubs and sample programmatic pages through Caddy (200, own title, canonical, `index, follow`, no
+- `http-contract.e2e.js`: status, type, redirect target and headers for every kind of address, against a fixture recorded from
+  Caddy, which served the site before nginx. A deliberate change goes into the fixture in the same commit.
+- `pseo.e2e.js`: the hubs and sample programmatic pages through nginx (200, own title, canonical, `index, follow`, no
   script file, 404 for slugs outside the data, listed once in the sitemap; the age pages also
   their description and source link), the calculator's link to the matching page,
   and links to the expected age at death from both the result and the remaining life table.
@@ -107,7 +109,7 @@ acknowledged with 200, never forwarded). Every other host, including partner ads
 and recorded, and the test fails if one was contacted. Affiliate links are only inspected, never clicked. The suite
 therefore never sends anything to analytics or to partners. The tests themselves need no internet once `npm ci` has
 run and the browser is installed (`npx playwright install` downloads Chromium, which does use the network).
-The Caddy container listens on 127.0.0.1 only.
+The nginx container listens on 127.0.0.1 only.
 
 The site is opened as `http://levetidsberegner.dk:<port>`, which Chrome maps to 127.0.0.1, because the Umami tracker
 (`data-domains`) only runs on the production hostname and the privacy check needs it to run.
@@ -133,7 +135,7 @@ reports total blocking time, so it cannot establish how ads affected visitors' l
 
 ## Performance budget
 
-`scripts/lighthouse-budget.mjs` serves `dist/` with the Caddy image and the production `Caddyfile` (compression
+`scripts/lighthouse-budget.mjs` serves `dist/` with the nginx image and the production `nginx.conf` (compression
 on), runs Lighthouse (`npx lighthouse@13.5.0`, mobile preset, `--throttling-method=devtools`) and fails when the
 median of three runs on `/` has an LCP above 1.5 s or a CLS above 0.1, or when a content page loads any script
 file from the site (the `/embed` preview iframe on `/embed-levetidsberegner` is a separate document and is not
